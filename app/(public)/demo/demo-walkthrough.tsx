@@ -70,7 +70,7 @@ export function DemoWalkthrough() {
         name: trimmed,
         address: "909 Sample Way, Ponte Vedra Beach, FL 32082",
         phone: "904-555-0199",
-        dozens: 1,
+        dozens: 2,
         cadence: "Weekly",
         weekday: "Saturday",
       },
@@ -166,7 +166,7 @@ export function DemoWalkthrough() {
         </button>
         {showOrder ? (
           <div className="grid gap-3 rounded-2xl bg-paper p-4">
-            <p className="text-sm">Saturday · 1 dozen · $10. Sample Sam Shore is already a stop.</p>
+            <p className="text-sm">Saturday · 2 dozen · $12. Sample Sam Shore is already a stop.</p>
             <p className="text-sm font-semibold">Payments are not configured. Nothing will be charged.</p>
             <button
               type="button"

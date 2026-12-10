@@ -16,7 +16,7 @@ export function SiteHeader({ greenlit }: { greenlit: boolean }) {
           />
           <span>
             <span className="display block text-2xl leading-none text-cream">Wilderness Farms</span>
-            <span className="mt-1 block text-sm text-yolk">Ponte Vedra Beach · $10 a dozen</span>
+            <span className="mt-1 block text-sm text-yolk">Ponte Vedra Beach · $12 a dozen</span>
           </span>
         </Link>
         <nav className="ml-auto flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-extrabold">

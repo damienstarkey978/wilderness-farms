@@ -1,6 +1,6 @@
 # Wilderness Farms
 
-Organic eggs delivered in Ponte Vedra Beach, Florida. $10 a dozen.
+Organic eggs delivered in Ponte Vedra Beach, Florida. $12 a dozen. The minimum is 2 dozen.
 
 Damien Starkey and Howard run the farm, with their sons Gavin and Hollis. Howard holds the health certificates, the refrigeration, the flock, and the license to sell eggs. The hens are not laying until March 2027.
 
@@ -26,7 +26,7 @@ The database file is `data/farm.sqlite`. Set `DATABASE_PATH` to put it somewhere
 
 Until someone marks the farm greenlit on the farm desk, the public site is a waitlist. A signup is interest. It does not reserve a carton and it does not take payment.
 
-When the farm is greenlit, the same form becomes an order: one-time or weekly, a Monday–Saturday delivery day, and a dozen count. Payment is Stripe Checkout. The return from Checkout confirms the payment with Stripe before any dozen are marked reserved.
+When the farm is greenlit, the same form becomes an order: one-time or weekly, a Monday–Saturday delivery day, and at least 2 dozen. Payment is Stripe Checkout. The return from Checkout confirms the payment with Stripe before any dozen are marked reserved.
 
 Without `STRIPE_SECRET_KEY`, the order page says payments are not configured. Nothing is charged and no dozen are reserved.
 

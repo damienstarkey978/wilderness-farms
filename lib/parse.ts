@@ -1,5 +1,6 @@
 import {
   CAPS,
+  MIN_DOZENS,
   type Cadence,
   type Weekday,
   WEEKDAY_LABEL,
@@ -45,8 +46,8 @@ export function validateRequest(input: RequestInput): { ok: true } | FieldError 
       error: "Delivery is Monday through Saturday. Sunday is not a delivery day.",
     };
   }
-  if (!Number.isInteger(input.dozens) || input.dozens < 1) {
-    return { ok: false, code: "validation", error: "Dozens has to be a whole number, at least 1." };
+  if (!Number.isInteger(input.dozens) || input.dozens < MIN_DOZENS) {
+    return { ok: false, code: "validation", error: "The minimum is 2 dozen." };
   }
   const cap = CAPS[input.weekday];
   if (input.dozens > cap) {
@@ -109,19 +110,17 @@ export function validateEarlyAccess(input: EarlyAccessInput): { ok: true } | Fie
   if (input.cadence && !isCadence(input.cadence)) {
     return { ok: false, code: "validation", error: "Choose a weekly delivery or a one-time delivery." };
   }
-  if (input.dozens != null) {
-    if (!Number.isInteger(input.dozens) || input.dozens < 1) {
-      return { ok: false, code: "validation", error: "Dozens has to be a whole number, at least 1." };
-    }
-    const cap = input.weekday && isWeekday(input.weekday) ? CAPS[input.weekday] : CAPS.mon;
-    if (input.dozens > cap) {
-      const label = input.weekday && isWeekday(input.weekday) ? WEEKDAY_LABEL[input.weekday] : "A delivery day";
-      return {
-        ok: false,
-        code: "capacity",
-        error: `${label}'s promise is ${cap} dozen. ${input.dozens} doesn't fit on that truck.`,
-      };
-    }
+  if (input.dozens == null || !Number.isInteger(input.dozens) || input.dozens < MIN_DOZENS) {
+    return { ok: false, code: "validation", error: "The minimum is 2 dozen." };
+  }
+  const cap = input.weekday && isWeekday(input.weekday) ? CAPS[input.weekday] : CAPS.mon;
+  if (input.dozens > cap) {
+    const label = input.weekday && isWeekday(input.weekday) ? WEEKDAY_LABEL[input.weekday] : "A delivery day";
+    return {
+      ok: false,
+      code: "capacity",
+      error: `${label}'s promise is ${cap} dozen. ${input.dozens} doesn't fit on that truck.`,
+    };
   }
   return { ok: true };
 }
@@ -133,13 +132,10 @@ export function parseEarlyAccess(
     return { ok: true, spam: true };
   }
   const dozensRaw = String(formData.get("dozens") ?? "").trim();
-  let dozens: number | null = null;
-  if (dozensRaw) {
-    if (!/^\d+$/.test(dozensRaw)) {
-      return { ok: false, code: "validation", error: "Dozens has to be a whole number, at least 1." };
-    }
-    dozens = Number(dozensRaw);
+  if (!/^\d+$/.test(dozensRaw)) {
+    return { ok: false, code: "validation", error: "The minimum is 2 dozen." };
   }
+  const dozens = Number(dozensRaw);
   const input: EarlyAccessInput = {
     name: String(formData.get("name") ?? "").trim(),
     email: String(formData.get("email") ?? "").trim(),
@@ -160,7 +156,7 @@ export function parseForm(formData: FormData): { ok: true; value: RequestInput }
   const dozensRaw = String(formData.get("dozens") ?? "").trim();
   const dozens = Number(dozensRaw);
   if (!/^\d+$/.test(dozensRaw)) {
-    return { ok: false, code: "validation", error: "Dozens has to be a whole number, at least 1." };
+    return { ok: false, code: "validation", error: "The minimum is 2 dozen." };
   }
   const input: RequestInput = {
     name: String(formData.get("name") ?? "").trim(),

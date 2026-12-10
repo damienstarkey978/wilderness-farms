@@ -5,7 +5,7 @@ export function SiteFooter() {
         <div>
           <p className="display text-xl text-yolk">Wilderness Farms</p>
           <p className="mt-1 max-w-md text-cream/90">
-            Eggs for Ponte Vedra Beach. $10 a dozen. Monday through Saturday.
+            Eggs for Ponte Vedra Beach. $12 a dozen. Monday through Saturday.
           </p>
         </div>
       </div>

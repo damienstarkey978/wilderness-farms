@@ -158,7 +158,7 @@ test("marking a paid order delivered shows Delivered and frees only the one-time
       address: "4 Corona Rd, Ponte Vedra Beach, FL 32082",
     }),
   );
-  const interest = farm.insertWaitlist(request({ email: "wait@example.com", name: "Pat Wait", dozens: 1 }));
+  const interest = farm.insertWaitlist(request({ email: "wait@example.com", name: "Pat Wait", dozens: 2 }));
   assert.equal(farm.capacity().find((day) => day.weekday === "tue")?.remaining, 18);
 
   readyDay(farm, "2026-11-17");

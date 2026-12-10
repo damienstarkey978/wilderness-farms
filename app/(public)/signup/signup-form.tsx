@@ -32,7 +32,7 @@ export function SignupForm({
   const [state, action, pending] = useActionState<SignupFormState | null, FormData>(submitSignup, null);
   const [more, setMore] = useState(false);
   const [weekday, setWeekday] = useState<Weekday>("mon");
-  const [dozens, setDozens] = useState(1);
+  const [dozens, setDozens] = useState(2);
   const [address, setAddress] = useState("");
   const day = days.find((item) => item.weekday === weekday) ?? days[0];
   const place = useMemo(() => (address.trim() ? classifyAddress(address) : null), [address]);
@@ -60,7 +60,9 @@ export function SignupForm({
   if (!greenlit) {
     return (
       <form action={action} className={shell}>
-        <p className="text-sm leading-relaxed text-ink/70">Name, email, and ZIP are required. Everything else can wait.</p>
+        <p className="text-sm leading-relaxed text-ink/70">
+          Name, email, ZIP, and at least 2 dozen are required. A preferred day and weekly or one-time can wait.
+        </p>
         {state && !state.ok ? (
           <p className="rounded-xl bg-[#f8e4d4] px-4 py-3 text-bark" role="alert">
             {state.error}
@@ -86,6 +88,20 @@ export function SignupForm({
             className={fieldClass}
           />
         </label>
+        <label className="grid gap-1.5 text-sm font-medium">
+          Dozens
+          <input
+            name="dozens"
+            type="number"
+            min={2}
+            max={50}
+            step={1}
+            required
+            inputMode="numeric"
+            className={fieldClass}
+          />
+          <span className="font-normal text-ink/70">Minimum 2 dozen. This does not reserve eggs.</span>
+        </label>
         <label className="flex items-start gap-3 text-sm leading-relaxed">
           <input name="consent" type="checkbox" value="yes" required className="mt-1 size-5 accent-forest" />
           <span>Email me when deliveries are ready to begin. Joining does not reserve eggs.</span>
@@ -108,7 +124,7 @@ export function SignupForm({
         {more ? (
           <div id="optional-details" className="grid gap-5 rounded-2xl bg-cream p-5">
             <p className="text-sm text-ink/70">
-              Phone, address, day, dozens, and weekly or one-time are optional. They do not reserve eggs.
+              Phone, address, preferred day, and weekly or one-time are optional. They do not reserve eggs.
             </p>
             <label className="grid gap-1.5 text-sm font-medium">
               Phone
@@ -128,10 +144,6 @@ export function SignupForm({
                   </option>
                 ))}
               </select>
-            </label>
-            <label className="grid gap-1.5 text-sm font-medium">
-              Estimated dozens
-              <input name="dozens" type="number" min={1} max={50} step={1} inputMode="numeric" className={fieldClass} />
             </label>
             <fieldset className="grid gap-2">
               <legend className="text-sm font-medium">Weekly or one-time</legend>
@@ -161,7 +173,9 @@ export function SignupForm({
 
   return (
     <form action={action} className={shell}>
-      <p className="text-sm text-ink/70">$10 per dozen. Card payment goes through Stripe. We never see the card.</p>
+      <p className="text-sm text-ink/70">
+        $12 per dozen. Minimum 2 dozen. Card payment goes through Stripe. We never see the card.
+      </p>
       {canceled ? (
         <p className="rounded-xl bg-[#fff3df] px-4 py-3 text-bark" role="status">
           The card payment was canceled. Nothing was charged, and no dozen were held.
@@ -209,7 +223,7 @@ export function SignupForm({
         <input
           name="dozens"
           type="number"
-          min={1}
+          min={2}
           max={50}
           step={1}
           required

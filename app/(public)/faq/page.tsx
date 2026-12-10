@@ -12,7 +12,7 @@ const items = [
   },
   {
     question: "How much is a dozen?",
-    answer: "$10 per dozen, delivered in Ponte Vedra Beach.",
+    answer: "$12 per dozen, delivered in Ponte Vedra Beach. The minimum is 2 dozen.",
   },
   {
     question: "Where do you deliver?",
@@ -31,7 +31,7 @@ const items = [
   {
     question: "Can I share a phone number, address, or delivery day?",
     answer:
-      "Yes. Those details are optional on the list. A preferred day, an estimate of dozens, and weekly or one-time are preferences only. They do not book a route.",
+      "Yes. Phone, address, a preferred day, and weekly or one-time are optional. Dozens are required, and the minimum is 2. None of these book a route.",
   },
   {
     question: "What if my ZIP is outside Ponte Vedra Beach?",

@@ -1,4 +1,5 @@
-export const PRICE_CENTS = 1000;
+export const PRICE_CENTS = 1200;
+export const MIN_DOZENS = 2;
 export const LAYING_START = "March 2027";
 export const PENDING_HOLD_MS = 30 * 60 * 1000;
 export const ADMIN_COOKIE = "wf_admin";

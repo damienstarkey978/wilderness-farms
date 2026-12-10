@@ -94,7 +94,7 @@ function early(overrides: Partial<EarlyAccessInput> = {}): EarlyAccessInput {
     zip: "32082",
     phone: "",
     address: "",
-    dozens: null,
+    dozens: 2,
     cadence: "",
     weekday: "",
     consent: true,
@@ -111,7 +111,7 @@ test("early access saves name, email, and ZIP without reserving eggs", () => {
   assert.equal(saved.signup.status, "interest");
   assert.equal(saved.signup.zip, "32082");
   assert.equal(saved.signup.phone, "");
-  assert.equal(saved.signup.dozens, 0);
+  assert.equal(saved.signup.dozens, 2);
   assert.equal(saved.signup.consent, true);
   assert.equal(saved.signup.addressFlag, "in_area");
   assert.equal(farm.capacity().find((day) => day.weekday === "mon")?.remaining, 50);
@@ -119,6 +119,32 @@ test("early access saves name, email, and ZIP without reserving eggs", () => {
   assert.equal(again.ok, true);
   if (again.ok) assert.equal(again.duplicate, true);
   assert.equal(farm.listSignups().length, 1);
+  farm.close();
+});
+
+test("signup and orders refuse 1 dozen and a blank dozen count", () => {
+  const farm = tempFarm();
+  const one = placeEarlyAccess(farm, early({ email: "one@example.com", dozens: 1 }));
+  assert.equal(one.ok, false);
+  if (!one.ok) assert.match(one.error, /minimum is 2 dozen/i);
+  const blank = new FormData();
+  blank.set("name", "Ada");
+  blank.set("email", "blank@example.com");
+  blank.set("zip", "32250");
+  blank.set("consent", "yes");
+  const parsed = parseEarlyAccess(blank);
+  assert.equal(parsed.ok, false);
+  if (!parsed.ok) assert.match(parsed.error, /minimum is 2 dozen/i);
+  const order = placeInterest(farm, request({ email: "order@example.com", dozens: 1 }));
+  assert.equal(order.ok, false);
+  if (!order.ok) assert.match(order.error, /minimum is 2 dozen/i);
+  assert.equal(farm.listSignups().length, 0);
+  const outside = placeEarlyAccess(
+    farm,
+    early({ email: "out2@example.com", zip: "32202", dozens: 2, address: "10 Oak St, Jacksonville, FL" }),
+  );
+  assert.equal(outside.ok, true);
+  if (outside.ok) assert.equal(outside.signup.addressFlag, "outside");
   farm.close();
 });
 
@@ -153,6 +179,7 @@ test("early access rejects a missing ZIP and an over-cap estimate", () => {
   sundayForm.set("email", "sun@example.com");
   sundayForm.set("zip", "32082");
   sundayForm.set("consent", "yes");
+  sundayForm.set("dozens", "2");
   sundayForm.set("weekday", "sun");
   const sunday = parseEarlyAccess(sundayForm);
   assert.equal(sunday.ok, false);
@@ -223,7 +250,7 @@ test("paid checkout reserves capacity and a second ask over the cap is refused",
     const target = String(url);
     if (target.endsWith("/v1/checkout/sessions") && init?.method === "POST") {
       const body = decodeURIComponent(String(init?.body ?? ""));
-      assert.match(body, /unit_amount]=1000|unit_amount=1000/);
+      assert.match(body, /unit_amount]=1200|unit_amount=1200/);
       assert.match(body, new RegExp(`quantity\\]=${dozens}|quantity=${dozens}`));
       return jsonResponse({
         id: "cs_test_paid",
@@ -310,11 +337,11 @@ test("one-time order counts until it is marked delivered, and expired holds drop
     return jsonResponse({
       id: "cs_test_once",
       payment_status: "paid",
-      amount_total: PRICE_CENTS,
+      amount_total: 2 * PRICE_CENTS,
       metadata: {},
     });
   };
-  const started = await placeOrder(farm, request({ dozens: 1, weekday: "fri", cadence: "one_time" }), {
+  const started = await placeOrder(farm, request({ dozens: 2, weekday: "fri", cadence: "one_time" }), {
     origin: "http://localhost:3000",
     fetchImpl,
     now,
@@ -323,7 +350,7 @@ test("one-time order counts until it is marked delivered, and expired holds drop
   if (!started.ok) return;
   const paid = await settleCheckout(farm, "cs_test_once", fetchImpl);
   assert.equal(paid.ok, true);
-  assert.equal(farm.capacity(now).find((day) => day.weekday === "fri")?.remaining, 24);
+  assert.equal(farm.capacity(now).find((day) => day.weekday === "fri")?.remaining, 23);
   farm.fulfill(started.signup.id);
   assert.equal(farm.capacity(now).find((day) => day.weekday === "fri")?.remaining, 25);
 
@@ -397,7 +424,7 @@ test("the public waitlist count is real signups only", () => {
       zip: "32082",
       phone: "",
       address: "",
-      dozens: null,
+      dozens: 2,
       cadence: "",
       weekday: "",
       consent: true,
