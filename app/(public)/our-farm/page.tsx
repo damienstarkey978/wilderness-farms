@@ -20,15 +20,14 @@ export default function OurFarmPage() {
         </p>
         <div className="photo-frame mt-8 max-md:-mx-5 max-md:rounded-none max-md:shadow-none md:mt-10">
           <Image
-            src="/photos/hens.jpg"
-            alt="Brown hens walking on grass"
-            width={1600}
-            height={1100}
+            src="/photos/hens-under-trees.jpg"
+            alt="Brown hens standing under trees on the farm"
+            width={360}
+            height={540}
             priority
-            className="aspect-[16/9] w-full object-cover"
+            className="mx-auto h-auto w-full max-w-md"
           />
         </div>
-        <p className="mt-3 text-sm text-ink/60">These photos are stand-ins until pictures from the farm are ready.</p>
 
         <div className="mt-16 grid items-center gap-10 md:grid-cols-2">
           <div>
@@ -49,11 +48,11 @@ export default function OurFarmPage() {
           </div>
           <div className="photo-frame">
             <Image
-              src="/photos/hands-eggs.jpg"
-              alt="Hands lifting brown eggs from straw"
-              width={1200}
-              height={900}
-              className="aspect-[4/3] w-full object-cover"
+              src="/photos/chicks-heat-lamp.jpg"
+              alt="Chicks under a heat lamp on the farm"
+              width={360}
+              height={540}
+              className="h-auto w-full"
             />
           </div>
         </div>
@@ -77,13 +76,34 @@ export default function OurFarmPage() {
           </div>
         </div>
 
-        {/* Future founder note and farm photos go in this section. Do not invent them. */}
-        <section className="soft-card mt-16 p-8 md:p-10" aria-label="From the farm">
+        <section className="mt-16" aria-label="From the farm">
           <h2 className="font-serif text-3xl text-forest">From the farm</h2>
           <p className="mt-3 max-w-2xl text-base leading-relaxed text-ink/75">
-            A note from the people who run the farm, and photos of the place itself, will be added here when we have
-            them.
+            Hens in the trees, chicks under a lamp, and the rest of the place.
           </p>
+          <div className="mt-8 grid gap-4 sm:grid-cols-3">
+            <Image
+              src="/photos/hens-in-shade.jpg"
+              alt="Brown hens in the shade of trees on the farm"
+              width={360}
+              height={540}
+              className="h-auto w-full rounded-2xl"
+            />
+            <Image
+              src="/photos/pig.jpg"
+              alt="A pig resting on wood chips in a farm pen"
+              width={360}
+              height={540}
+              className="h-auto w-full rounded-2xl"
+            />
+            <Image
+              src="/photos/farm-with-people.jpg"
+              alt="Two people standing with hens and a pig in a wooded pen"
+              width={540}
+              height={360}
+              className="h-auto w-full rounded-2xl sm:col-span-3"
+            />
+          </div>
         </section>
       </div>
       <EarlyAccessBand />

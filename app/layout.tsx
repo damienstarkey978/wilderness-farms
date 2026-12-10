@@ -41,10 +41,10 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/photos/hero-carton.jpg",
-        width: 1200,
-        height: 900,
-        alt: "Brown and cream eggs in an open carton",
+        url: "/photos/hens-under-trees.jpg",
+        width: 360,
+        height: 540,
+        alt: "Brown hens standing under trees on the farm",
       },
     ],
   },

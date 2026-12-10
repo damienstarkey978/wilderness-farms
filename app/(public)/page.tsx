@@ -15,8 +15,8 @@ const steps = [
   {
     title: "Choose Your Eggs",
     body: "Order at least 2 dozen of our fresh, local eggs.",
-    image: "/photos/hero-carton.jpg",
-    alt: "Brown and cream eggs in an open carton",
+    image: "/photos/chicks-heat-lamp.jpg",
+    alt: "Chicks under a heat lamp on the farm",
   },
   {
     title: "Enjoy Farm Fresh Delivery",
@@ -78,13 +78,29 @@ export default async function HomePage() {
           ) : null}
         </div>
         <Image
-          src="/photos/hero-carton.jpg"
-          alt="Brown and cream eggs in an open carton on a wooden table"
-          width={1200}
-          height={900}
+          src="/photos/hens-under-trees.jpg"
+          alt="Brown hens standing under trees on the farm"
+          width={360}
+          height={540}
           priority
-          className="mt-5 aspect-[16/10] w-full object-cover"
+          className="mt-5 h-auto w-full"
         />
+        <div className="grid grid-cols-2 gap-3 px-5 pt-3">
+          <Image
+            src="/photos/hens-in-shade.jpg"
+            alt="Brown hens in the shade of trees on the farm"
+            width={360}
+            height={540}
+            className="h-auto w-full rounded-2xl"
+          />
+          <Image
+            src="/photos/chicks-heat-lamp.jpg"
+            alt="Chicks under a heat lamp on the farm"
+            width={360}
+            height={540}
+            className="h-auto w-full rounded-2xl"
+          />
+        </div>
         <div className="grid grid-cols-2 gap-3 px-5 pt-5">
           <div className="rounded-2xl bg-white px-4 py-3">
             <p className="text-xs text-sage">Price</p>
@@ -136,12 +152,12 @@ export default async function HomePage() {
         </div>
         <div className="photo-frame rise">
           <Image
-            src="/photos/hero-carton.jpg"
-            alt="Brown and cream eggs in an open carton on a wooden table"
-            width={1200}
-            height={900}
+            src="/photos/hens-under-trees.jpg"
+            alt="Brown hens standing under trees on the farm"
+            width={360}
+            height={540}
             priority
-            className="h-auto w-full object-cover"
+            className="h-auto w-full"
           />
         </div>
       </section>
@@ -201,11 +217,11 @@ export default async function HomePage() {
       <section className="mx-auto grid max-w-[1200px] items-center gap-10 px-5 py-16 md:grid-cols-2 md:px-8 md:py-28">
         <div className="photo-frame">
           <Image
-            src="/photos/hero-carton.jpg"
-            alt="A carton of brown and cream eggs"
-            width={1200}
-            height={900}
-            className="h-auto w-full object-cover"
+            src="/photos/hens-in-shade.jpg"
+            alt="Brown hens in the shade of trees on the farm"
+            width={360}
+            height={540}
+            className="h-auto w-full"
           />
         </div>
         <div>
@@ -231,11 +247,11 @@ export default async function HomePage() {
         <div className="mx-auto grid max-w-[1200px] items-center gap-10 px-5 py-16 md:grid-cols-2 md:px-8 md:py-28">
           <div className="photo-frame md:order-2">
             <Image
-              src="/photos/hens.jpg"
-              alt="Brown hens walking on grass"
-              width={1200}
-              height={900}
-              className="aspect-[4/3] h-auto w-full object-cover"
+              src="/photos/chicks-heat-lamp.jpg"
+              alt="Chicks under a heat lamp on the farm"
+              width={360}
+              height={540}
+              className="h-auto w-full"
             />
           </div>
           <div>
