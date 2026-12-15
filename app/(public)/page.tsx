@@ -109,12 +109,12 @@ export default async function HomePage() {
         )}
       </section>
       <div className="hidden md:block">
-      <section className="mx-auto grid max-w-[1200px] items-center gap-10 px-5 py-14 md:grid-cols-[1.05fr_0.95fr] md:gap-16 md:px-8 md:py-24">
+      <section className="mx-auto grid max-w-[1200px] items-start gap-8 px-8 pt-6 pb-10 grid-cols-[1.05fr_0.95fr] lg:gap-16">
         <div className="rise">
           <p className="text-xs font-medium tracking-[0.18em] text-sage uppercase">
             Locally raised in Ponte Vedra Beach, FL
           </p>
-          <h1 className="mt-4 font-serif text-[3.1rem] leading-[1.05] text-forest md:text-7xl">
+          <h1 className="mt-4 font-serif text-[3.1rem] leading-[1.05] text-forest md:text-5xl lg:text-6xl xl:text-7xl">
             Farm Fresh Eggs. Delivered to Your Door.
           </h1>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink/80">
@@ -122,7 +122,7 @@ export default async function HomePage() {
             deliveries are only in Ponte Vedra Beach. We may expand later. If you live outside Ponte Vedra Beach, you
             can still sign up, and we will alert you when we serve your area.
           </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div className="mt-8 flex flex-col flex-wrap gap-3 sm:flex-row sm:items-center">
             <Link
               href="/signup"
               className="inline-flex h-12 items-center justify-center rounded-full bg-forest px-6 text-base font-medium text-white no-underline hover:bg-forest-deep"
@@ -138,14 +138,14 @@ export default async function HomePage() {
             <span className="px-2 text-gold">|</span> Local delivery
           </p>
         </div>
-        <div className="photo-frame rise">
+        <div className="photo-frame rise relative self-stretch">
           <Image
             src="/photos/hens-under-trees.jpg"
             alt="Brown hens standing under trees on the farm"
             width={360}
             height={540}
             priority
-            className="h-auto w-full"
+            className="absolute inset-0 h-full w-full object-cover object-[center_70%]"
           />
         </div>
       </section>
