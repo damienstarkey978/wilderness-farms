@@ -12,12 +12,12 @@ export default function OurFarmPage() {
       <div className="mx-auto max-w-[1200px] px-5 py-8 md:px-8 md:py-24">
         <p className="text-xs font-medium tracking-[0.18em] text-sage uppercase">Ponte Vedra Beach</p>
         <h1 className="mt-3 max-w-3xl font-serif text-5xl leading-[1.08] text-forest md:text-6xl">
-          Small Farm. Big Love for Good Food.
+          Ten Years of Growing in Ponte Vedra Beach
         </h1>
-        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink/80">
-          Wilderness Farms is a small farm in Ponte Vedra Beach. We&apos;re preparing for first eggs in {LAYING_START},
-          then local delivery to your door, Monday through Saturday, at $12 a dozen.
-        </p>
+        <p className="mt-5 max-w-3xl text-lg leading-relaxed text-ink/80">Ten years ago, our family started Wilderness Farms on three and a half acres in Ponte Vedra Beach, Florida. We’ve spent the years since tending a small garden and a food forest, where edible plants grow together in layers, from the ground up to the treetops.</p>
+        <p className="mt-5 max-w-3xl text-lg leading-relaxed text-ink/80">We garden without tilling, use organic growing methods, and have never used pesticides. Each season, we plant cover crops to keep the soil protected. Their roots hold the earth in place, and as the plants break down, they feed the soil. That’s what regenerative farming means to us. We work to leave the soil healthier with each season.</p>
+        <p className="mt-5 max-w-3xl text-lg leading-relaxed text-ink/80">Now we’re getting ready to welcome 400 chickens. Each day, they’ll be free to wander from sunny fields of organically grown cover crops into the cool shade of the food forest, pecking at greens, scratching through fallen leaves, and hunting for insects beneath the trees.</p>
+        <p className="mt-5 max-w-3xl text-lg leading-relaxed text-ink/80">Bringing trees, forage, and animals together on the same land is called silvopasture. For our flock, it means room to roam and a choice of sun or shade throughout the day.</p>
         <div className="photo-frame mt-8 max-md:-mx-5 max-md:rounded-none max-md:shadow-none md:mt-10">
           <Image
             src="/photos/hens-under-trees.jpg"

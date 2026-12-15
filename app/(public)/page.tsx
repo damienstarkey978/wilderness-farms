@@ -83,9 +83,7 @@ export default async function HomePage() {
       </section>
       <section id="farm" aria-labelledby="farm-heading" className="mx-5 mt-7 border-t border-beige pt-6 md:hidden">
         <h2 id="farm-heading" className="font-serif text-4xl text-forest">Our Farm</h2>
-        <p className="mt-3 leading-6 text-ink/80">
-          We’re a small family farm in Ponte Vedra Beach, Florida. Meet the flock we’re raising for local egg delivery.
-        </p>
+        <p className="mt-4 leading-relaxed text-ink/80">Ten years ago, our family started Wilderness Farms on three and a half acres in Ponte Vedra Beach, Florida. We’ve spent the years since tending a small garden and a food forest, where edible plants grow together in layers, from the ground up to the treetops.</p>
         <div className="mt-5 grid h-[clamp(10rem,54vw,16rem)] grid-cols-3 grid-rows-2 gap-2">
           <Image
             src="/photos/hens-under-trees.jpg"
@@ -109,13 +107,16 @@ export default async function HomePage() {
             className="h-full w-full rounded-xl object-cover"
           />
         </div>
+        <p className="mt-4 leading-relaxed text-ink/80">We garden without tilling, use organic growing methods, and have never used pesticides. Each season, we plant cover crops to keep the soil protected. Their roots hold the earth in place, and as the plants break down, they feed the soil. That’s what regenerative farming means to us. We work to leave the soil healthier with each season.</p>
         <Image
           src="/photos/farm-with-people.jpg"
           alt="Two people with hens and a pig in the wooded farm pen"
           width={540}
           height={360}
-          className="mt-2 h-auto w-full rounded-2xl"
+          className="mt-5 h-auto w-full rounded-2xl"
         />
+        <p className="mt-4 leading-relaxed text-ink/80">Now we’re getting ready to welcome 400 chickens. Each day, they’ll be free to wander from sunny fields of organically grown cover crops into the cool shade of the food forest, pecking at greens, scratching through fallen leaves, and hunting for insects beneath the trees.</p>
+        <p className="mt-4 leading-relaxed text-ink/80">Bringing trees, forage, and animals together on the same land is called silvopasture. For our flock, it means room to roam and a choice of sun or shade throughout the day.</p>
       </section>
       <section id="how-it-works" aria-labelledby="how-heading" className="mx-5 mt-7 border-t border-beige pt-6 pb-5 md:hidden">
         <h2 id="how-heading" className="font-serif text-4xl text-forest">How It Works</h2>
@@ -287,10 +288,9 @@ export default async function HomePage() {
             />
           </div>
           <div>
-            <h2 className="font-serif text-4xl leading-tight text-forest md:text-5xl">Small Farm. Big Love for Good Food.</h2>
+            <h2 className="font-serif text-4xl leading-tight text-forest md:text-5xl">Ten Years of Growing in Ponte Vedra Beach</h2>
             <p className="mt-5 text-lg leading-relaxed text-ink/80">
-              Wilderness Farms is a small farm in Ponte Vedra Beach. We&apos;re getting ready for first eggs in{" "}
-              {LAYING_START}, then a short drive to your door, Monday through Saturday, at $12 a dozen.
+              For ten years, our family has tended a no-till garden and a food forest on three and a half acres. We’ve never used pesticides. Seasonal cover crops help us build healthier soil, and soon 400 chickens will be free to forage among those crops and under the trees each day.
             </p>
             <Link href="/our-farm" className="mt-6 inline-flex h-12 items-center text-forest no-underline">
               Discover Our Farm →
