@@ -88,8 +88,8 @@ export default async function HomePage() {
             className="col-span-2 row-span-2 h-full w-full rounded-2xl object-cover object-[center_65%]"
           />
           <Image
-            src="/photos/hens-in-shade.jpg"
-            alt="Brown hens in the shade of trees on the farm"
+            src="/photos/hens-feeding.jpg"
+            alt="Brown and white hens gathered around feed on the farm"
             width={360}
             height={540}
             className="h-full w-full rounded-xl object-cover"
@@ -205,8 +205,8 @@ export default async function HomePage() {
       <section className="mx-auto grid max-w-[1200px] items-center gap-10 px-5 py-16 md:grid-cols-2 md:px-8 md:py-28">
         <div className="photo-frame">
           <Image
-            src="/photos/hens-in-shade.jpg"
-            alt="Brown hens in the shade of trees on the farm"
+            src="/photos/hens-feeding.jpg"
+            alt="Brown and white hens gathered around feed on the farm"
             width={360}
             height={540}
             className="h-auto w-full"

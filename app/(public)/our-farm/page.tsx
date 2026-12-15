@@ -83,8 +83,8 @@ export default function OurFarmPage() {
           </p>
           <div className="mt-8 grid gap-4 sm:grid-cols-3">
             <Image
-              src="/photos/hens-in-shade.jpg"
-              alt="Brown hens in the shade of trees on the farm"
+              src="/photos/hens-feeding.jpg"
+              alt="Brown and white hens gathered around feed on the farm"
               width={360}
               height={540}
               className="h-auto w-full rounded-2xl"
