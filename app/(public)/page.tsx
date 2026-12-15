@@ -37,7 +37,7 @@ const cards = [
   },
   {
     title: "Simple and Fresh",
-    body: "One price, $13 per dozen. The minimum is 2 dozen. Joining the list is free.",
+    body: "One price, $12 per dozen. The minimum is 2 dozen. Joining the list is free.",
   },
 ];
 
@@ -52,9 +52,9 @@ export default async function HomePage() {
     "@type": "LocalBusiness",
     name: "Wilderness Farms",
     description:
-      "Fresh, locally raised eggs for Ponte Vedra Beach. Deliveries expected March 2027. $13 per dozen, minimum 2 dozen.",
+      "Fresh, locally raised eggs for Ponte Vedra Beach. Deliveries expected March 2027. $12 per dozen, minimum 2 dozen.",
     areaServed: "Ponte Vedra Beach, FL",
-    priceRange: "$13",
+    priceRange: "$12",
   };
 
   return (
@@ -66,7 +66,7 @@ export default async function HomePage() {
             Farm Fresh Eggs. Delivered to Your Door.
           </h1>
           <p className="mt-3 text-base leading-relaxed text-ink/80">
-            Fresh eggs from our small farm, brought to your door. $13 a dozen, minimum 2 dozen. First deliveries are only in Ponte
+            Fresh eggs from our small farm, brought to your door. $12 a dozen, minimum 2 dozen. First deliveries are only in Ponte
             Vedra Beach. We may expand later. If you live outside Ponte Vedra Beach, you can still sign up, and we
             will alert you when we serve your area.
           </p>
@@ -104,7 +104,7 @@ export default async function HomePage() {
         <div className="grid grid-cols-2 gap-3 px-5 pt-5">
           <div className="rounded-2xl bg-white px-4 py-3">
             <p className="text-xs text-sage">Price</p>
-            <p className="font-serif text-2xl text-forest">$13</p>
+            <p className="font-serif text-2xl text-forest">$12</p>
           </div>
           <div className="rounded-2xl bg-white px-4 py-3">
             <p className="text-xs text-sage">First eggs</p>
@@ -146,7 +146,7 @@ export default async function HomePage() {
             </Link>
           </div>
           <p className="mt-6 text-sm text-ink/70">
-            Launching {LAYING_START} <span className="px-2 text-gold">|</span> $13 per dozen{" "}
+            Launching {LAYING_START} <span className="px-2 text-gold">|</span> $12 per dozen{" "}
             <span className="px-2 text-gold">|</span> Local delivery
           </p>
         </div>
@@ -228,7 +228,7 @@ export default async function HomePage() {
           <p className="text-xs font-medium tracking-[0.18em] text-sage uppercase">Good eggs</p>
           <h2 className="mt-3 font-serif text-4xl text-forest md:text-5xl">Simple Pricing.</h2>
           <p className="mt-5 font-serif text-3xl text-forest">Farm Fresh Eggs</p>
-          <p className="mt-2 text-4xl text-forest">$13 per dozen</p>
+          <p className="mt-2 text-4xl text-forest">$12 per dozen</p>
           <p className="mt-2 text-base text-ink/75">Minimum order is 2 dozen.</p>
           <p className="mt-4 max-w-md text-lg leading-relaxed text-ink/80">
             Fresh local eggs, conveniently delivered to your home.
@@ -258,7 +258,7 @@ export default async function HomePage() {
             <h2 className="font-serif text-4xl leading-tight text-forest md:text-5xl">Small Farm. Big Love for Good Food.</h2>
             <p className="mt-5 text-lg leading-relaxed text-ink/80">
               Wilderness Farms is a small farm in Ponte Vedra Beach. We&apos;re getting ready for first eggs in{" "}
-              {LAYING_START}, then a short drive to your door, Monday through Saturday, at $13 a dozen.
+              {LAYING_START}, then a short drive to your door, Monday through Saturday, at $12 a dozen.
             </p>
             <Link href="/our-farm" className="mt-6 inline-flex h-12 items-center text-forest no-underline">
               Discover Our Farm →

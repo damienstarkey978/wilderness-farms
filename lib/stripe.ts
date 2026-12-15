@@ -84,7 +84,7 @@ export async function createCheckoutSession(
   params.set("line_items[0][price_data][product_data][name]", `Wilderness Farms eggs, ${day} (${rhythm})`);
   params.set(
     "line_items[0][price_data][product_data][description]",
-    "Organic eggs delivered in Ponte Vedra Beach. $13 a dozen.",
+    "Organic eggs delivered in Ponte Vedra Beach. $12 a dozen.",
   );
 
   const json = await stripeForm("https://api.stripe.com/v1/checkout/sessions", params, fetchImpl, "POST");

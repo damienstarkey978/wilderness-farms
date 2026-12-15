@@ -16,7 +16,7 @@ export default function OurFarmPage() {
         </h1>
         <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink/80">
           Wilderness Farms is a small farm in Ponte Vedra Beach. We&apos;re preparing for first eggs in {LAYING_START},
-          then local delivery to your door, Monday through Saturday, at $13 a dozen.
+          then local delivery to your door, Monday through Saturday, at $12 a dozen.
         </p>
         <div className="photo-frame mt-8 max-md:-mx-5 max-md:rounded-none max-md:shadow-none md:mt-10">
           <Image
@@ -35,7 +35,7 @@ export default function OurFarmPage() {
             <ul className="mt-5 space-y-3 text-base leading-relaxed text-ink/80">
               <li>Local delivery in Ponte Vedra Beach.</li>
               <li>Monday through Saturday. No Sunday route.</li>
-              <li>$13 per dozen. The minimum is 2 dozen.</li>
+              <li>$12 per dozen. The minimum is 2 dozen.</li>
               <li>First eggs expected {LAYING_START}.</li>
               <li>The early access list is free and does not reserve eggs.</li>
             </ul>
