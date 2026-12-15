@@ -166,7 +166,7 @@ export function DemoWalkthrough() {
         </button>
         {showOrder ? (
           <div className="grid gap-3 rounded-2xl bg-paper p-4">
-            <p className="text-sm">Saturday · 2 dozen · $12. Sample Sam Shore is already a stop.</p>
+            <p className="text-sm">Saturday · 2 dozen · $26. Sample Sam Shore is already a stop.</p>
             <p className="text-sm font-semibold">Payments are not configured. Nothing will be charged.</p>
             <button
               type="button"

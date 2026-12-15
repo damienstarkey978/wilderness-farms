@@ -250,7 +250,7 @@ test("paid checkout reserves capacity and a second ask over the cap is refused",
     const target = String(url);
     if (target.endsWith("/v1/checkout/sessions") && init?.method === "POST") {
       const body = decodeURIComponent(String(init?.body ?? ""));
-      assert.match(body, /unit_amount]=1200|unit_amount=1200/);
+      assert.match(body, /unit_amount]=1300|unit_amount=1300/);
       assert.match(body, new RegExp(`quantity\\]=${dozens}|quantity=${dozens}`));
       return jsonResponse({
         id: "cs_test_paid",

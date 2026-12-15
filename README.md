@@ -1,6 +1,6 @@
 # Wilderness Farms
 
-Organic eggs delivered in Ponte Vedra Beach, Florida. $12 a dozen. The minimum is 2 dozen.
+Organic eggs delivered in Ponte Vedra Beach, Florida. $13 a dozen. The minimum is 2 dozen.
 
 Damien Starkey and Howard run the farm, with their sons Gavin and Hollis. Howard holds the health certificates, the refrigeration, the flock, and the license to sell eggs. The hens are not laying until March 2027.
 

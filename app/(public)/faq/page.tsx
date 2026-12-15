@@ -12,7 +12,7 @@ const items = [
   },
   {
     question: "How much is a dozen?",
-    answer: "$12 per dozen, delivered in Ponte Vedra Beach. The minimum is 2 dozen.",
+    answer: "$13 per dozen, delivered in Ponte Vedra Beach. The minimum is 2 dozen.",
   },
   {
     question: "Where do you deliver?",

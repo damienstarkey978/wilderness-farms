@@ -174,7 +174,7 @@ export function SignupForm({
   return (
     <form action={action} className={shell}>
       <p className="text-sm text-ink/70">
-        $12 per dozen. Minimum 2 dozen. Card payment goes through Stripe. We never see the card.
+        $13 per dozen. Minimum 2 dozen. Card payment goes through Stripe. We never see the card.
       </p>
       {canceled ? (
         <p className="rounded-xl bg-[#fff3df] px-4 py-3 text-bark" role="status">
