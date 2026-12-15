@@ -1,19 +1,44 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const TABS = [
   { href: "/", label: "Home" },
-  { href: "/our-farm", label: "Farm" },
-  { href: "/how-it-works", label: "How it works" },
-  { href: "/faq", label: "FAQ" },
+  { href: "/#farm", label: "Farm" },
+  { href: "/#how-it-works", label: "How it works" },
   { href: "/signup", label: "Join" },
   { href: "/staff", label: "Staff" },
 ] as const;
 
 export function MobileTabs() {
   const pathname = usePathname();
+  const [section, setSection] = useState("/");
+
+  useEffect(() => {
+    if (pathname !== "/") return;
+    const update = () => {
+      const threshold = window.innerHeight * 0.35;
+      const how = document.getElementById("how-it-works");
+      const farm = document.getElementById("farm");
+      if (!farm || !how || !farm.offsetHeight) return;
+      const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      if (how.getBoundingClientRect().top <= threshold || atEnd) setSection("/#how-it-works");
+      else if (farm.getBoundingClientRect().top <= threshold) setSection("/#farm");
+      else setSection("/");
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, [pathname]);
+
+  const current = pathname === "/" ? section : pathname === "/our-farm" ? "/#farm"
+    : pathname === "/how-it-works" ? "/#how-it-works" : pathname;
 
   return (
     <nav
@@ -21,9 +46,9 @@ export function MobileTabs() {
       style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
       aria-label="App"
     >
-      <ul className="mx-auto grid h-[6.25rem] max-w-[1200px] grid-cols-6">
+      <ul className="mx-auto grid h-[6.25rem] max-w-[1200px] grid-cols-5">
         {TABS.map((tab) => {
-          const active = tab.href === "/staff" ? pathname.startsWith("/staff") : pathname === tab.href;
+          const active = tab.href === "/staff" ? pathname.startsWith("/staff") : current === tab.href;
           return (
             <li key={tab.href}>
               <Link
@@ -56,9 +81,6 @@ function TabIcon({ name, active }: { name: string; active: boolean }) {
       ) : null}
       {name === "How it works" ? (
         <path d="M5 7h14M5 12h14M5 17h9" stroke={stroke} strokeWidth="2" strokeLinecap="round" />
-      ) : null}
-      {name === "FAQ" ? (
-        <path d="M12 17h.01M9.5 9a2.5 2.5 0 1 1 3.7 2.2c-.7.4-1.2 1-1.2 1.8V14" stroke={stroke} strokeWidth="2" strokeLinecap="round" />
       ) : null}
       {name === "Join" ? (
         <path d="M12 6v12M6 12h12" stroke={stroke} strokeWidth="2" strokeLinecap="round" />

@@ -79,6 +79,12 @@ export default async function HomePage() {
         {waitlistCount >= 25 && !ordering && (
           <p className="mt-1 text-center text-sm text-forest">{waitlistCount} on the list</p>
         )}
+      </section>
+      <section id="farm" aria-labelledby="farm-heading" className="mx-5 mt-7 border-t border-beige pt-6 md:hidden">
+        <h2 id="farm-heading" className="font-serif text-4xl text-forest">Our Farm</h2>
+        <p className="mt-3 leading-6 text-ink/80">
+          We’re a small family farm in Ponte Vedra Beach, Florida. Meet the flock we’re raising for local egg delivery.
+        </p>
         <div className="mt-5 grid h-[clamp(10rem,54vw,16rem)] grid-cols-3 grid-rows-2 gap-2">
           <Image
             src="/photos/hens-under-trees.jpg"
@@ -102,6 +108,39 @@ export default async function HomePage() {
             className="h-full w-full rounded-xl object-cover"
           />
         </div>
+        <Image
+          src="/photos/farm-with-people.jpg"
+          alt="Two people with hens and a pig in the wooded farm pen"
+          width={540}
+          height={360}
+          className="mt-2 h-auto w-full rounded-2xl"
+        />
+      </section>
+      <section id="how-it-works" aria-labelledby="how-heading" className="mx-5 mt-7 border-t border-beige pt-6 pb-5 md:hidden">
+        <h2 id="how-heading" className="font-serif text-4xl text-forest">How It Works</h2>
+        {!ordering && (
+          <p className="mt-3 leading-6 text-ink/80">
+            We expect our first eggs in {LAYING_START}. Joining the list is free and doesn’t reserve eggs.
+          </p>
+        )}
+        <ol className="mt-2 divide-y divide-beige">
+          {[
+            ["Choose your eggs", "Eggs are $12 per dozen. The minimum order is two dozen."],
+            ["Pick a delivery day", ordering ? "Choose a day from Monday through Saturday." : "When orders open, choose a day from Monday through Saturday."],
+            ["Get eggs at your door", "We deliver directly to homes in Ponte Vedra Beach."],
+          ].map(([title, detail], index) => (
+            <li key={title} className="flex gap-3 py-4">
+              <span aria-hidden="true" className="flex size-8 shrink-0 items-center justify-center rounded-full bg-forest font-medium text-white">{index + 1}</span>
+              <div>
+                <h3 className="font-serif text-2xl leading-8 text-forest">{title}</h3>
+                <p className="mt-1 leading-6 text-ink/80">{detail}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <Link href="/signup" className="mt-3 flex min-h-12 items-center justify-center rounded-full bg-forest px-4 py-3 font-medium text-white no-underline">
+          {ordering ? "Order eggs" : "Sign up for early access"}
+        </Link>
         {!ordering && (
           <p className="mt-4 text-sm leading-relaxed text-ink/80">
             Outside Ponte Vedra Beach? Sign up and we’ll let you know when we deliver to your area.
