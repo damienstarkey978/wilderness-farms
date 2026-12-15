@@ -31,7 +31,7 @@ export function PublicHeader() {
       }`}
     >
       <div className="mx-auto flex max-w-[1200px] flex-col items-center gap-3 px-6 py-4">
-        <Link href="/" className="block w-full max-w-[40rem] no-underline xl:max-w-[52rem]" aria-label="Wilderness Farms home">
+        <Link href="/" style={{ background: "linear-gradient(to bottom, transparent, rgba(255,250,234,.83) 36%, rgba(255,250,234,.87) 60%, transparent 96%), url('/farm-clearing.jpg') center / cover no-repeat" }} className="isolate block w-full max-w-[40rem] no-underline xl:max-w-[52rem]" aria-label="Wilderness Farms home">
           <Image
             src="/wilderness-farms-wordmark.jpg"
             alt="Wilderness Farms, Ponte Vedra Beach, Florida"
@@ -39,7 +39,7 @@ export function PublicHeader() {
             height={724}
             priority
             unoptimized
-            className="block h-auto w-full object-contain"
+            className="block h-auto w-full object-contain mix-blend-multiply"
           />
         </Link>
         <nav className="flex flex-wrap items-center justify-center gap-x-8 gap-y-2" aria-label="Primary">
