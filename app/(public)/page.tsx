@@ -107,7 +107,7 @@ export default async function HomePage() {
             className="h-full w-full rounded-xl object-cover"
           />
         </div>
-        <p className="mt-4 leading-relaxed text-ink/80">We garden without tilling, use organic growing methods, and have never used pesticides. Each season, we plant cover crops to keep the soil protected. Their roots hold the earth in place, and as the plants break down, they feed the soil. That’s what regenerative farming means to us. We work to leave the soil healthier with each season.</p>
+        <p className="mt-4 leading-relaxed text-ink/80">We use organic growing methods and tend our garden without tilling. Each season, we plant cover crops to keep the soil protected. Their roots hold the earth in place, and as the plants break down, they feed the soil. That’s what regenerative farming means to us. We work to leave the soil healthier with each season.</p>
         <Image
           src="/photos/farm-with-people.jpg"
           alt="Two people with hens and a pig in the wooded farm pen"
@@ -117,6 +117,7 @@ export default async function HomePage() {
         />
         <p className="mt-4 leading-relaxed text-ink/80">Now we’re getting ready to welcome 400 chickens. Each day, they’ll be free to wander from sunny fields of organically grown cover crops into the cool shade of the food forest, pecking at greens, scratching through fallen leaves, and hunting for insects beneath the trees.</p>
         <p className="mt-4 leading-relaxed text-ink/80">Bringing trees, forage, and animals together on the same land is called silvopasture. For our flock, it means room to roam and a choice of sun or shade throughout the day.</p>
+        <p className="mt-4 leading-relaxed text-ink/80">Our chickens get most of their food by foraging for greens, seeds, and insects. We round out their diet with certified organic feed. We’ve never used pesticides on our plants or crops, including the cover crops our hens eat.</p>
       </section>
       <section id="how-it-works" aria-labelledby="how-heading" className="mx-5 mt-7 border-t border-beige pt-6 pb-5 md:hidden">
         <h2 id="how-heading" className="font-serif text-4xl text-forest">How It Works</h2>
@@ -290,7 +291,7 @@ export default async function HomePage() {
           <div>
             <h2 className="font-serif text-4xl leading-tight text-forest md:text-5xl">Ten Years of Growing in Ponte Vedra Beach</h2>
             <p className="mt-5 text-lg leading-relaxed text-ink/80">
-              For ten years, our family has tended a no-till garden and a food forest on three and a half acres. We’ve never used pesticides. Seasonal cover crops help us build healthier soil, and soon 400 chickens will be free to forage among those crops and under the trees each day.
+              For ten years, our family has tended a no-till garden and a food forest on three and a half acres. We’ve never used pesticides. Seasonal cover crops help us build healthier soil, and soon 400 chickens will be free to forage among those crops and under the trees each day. Our chickens forage for most of their food, and we supplement their diet with certified organic feed.
             </p>
             <Link href="/our-farm" className="mt-6 inline-flex h-12 items-center text-forest no-underline">
               Discover Our Farm →
