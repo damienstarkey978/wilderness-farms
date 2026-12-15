@@ -60,65 +60,53 @@ export default async function HomePage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <section className="md:hidden">
-        <div className="px-5 pt-2">
-          <h1 className="font-serif text-[2.65rem] leading-[1.05] text-forest">
-            Farm Fresh Eggs. Delivered to Your Door.
-          </h1>
-          <p className="mt-3 text-base leading-relaxed text-ink/80">
-            Fresh eggs from our small farm, brought to your door. $12 a dozen, minimum 2 dozen. First deliveries are only in Ponte
-            Vedra Beach. We may expand later. If you live outside Ponte Vedra Beach, you can still sign up, and we
-            will alert you when we serve your area.
-          </p>
-          {waitlistCount >= 25 ? (
-            <div className="mt-4 rounded-2xl bg-white px-4 py-3">
-              <p className="text-xs text-sage">On the list</p>
-              <p className="font-serif text-2xl text-forest">{waitlistCount}</p>
-            </div>
-          ) : null}
-        </div>
-        <Image
-          src="/photos/hens-under-trees.jpg"
-          alt="Brown hens standing under trees on the farm"
-          width={360}
-          height={540}
-          priority
-          className="mt-5 h-auto w-full"
-        />
-        <div className="grid grid-cols-2 gap-3 px-5 pt-3">
+      <section className="px-5 pt-5 md:hidden">
+        <h1 className="text-balance font-serif text-[clamp(1.875rem,8.6vw,2.625rem)] leading-[1.08] text-forest">
+          Farm Fresh Eggs. Delivered to Your Door.
+        </h1>
+        <p className="mt-3 text-base leading-6 text-ink/80">
+          Local delivery in Ponte Vedra Beach. <span className="whitespace-nowrap">$12 a dozen</span>, minimum 2 dozen.
+        </p>
+        <Link
+          href="/signup"
+          className="mt-4 flex min-h-12 w-full items-center justify-center rounded-full bg-forest px-4 py-3 text-base font-medium text-white no-underline active:bg-forest-deep"
+        >
+          {ordering ? "Order eggs" : "Sign up for early access"}
+        </Link>
+        {!ordering && (
+          <p className="mt-2 text-center text-sm text-ink/80">Free to join · First eggs expected {LAYING_START}</p>
+        )}
+        {waitlistCount >= 25 && !ordering && (
+          <p className="mt-1 text-center text-sm text-forest">{waitlistCount} on the list</p>
+        )}
+        <div className="mt-5 grid h-[clamp(10rem,54vw,16rem)] grid-cols-3 grid-rows-2 gap-2">
+          <Image
+            src="/photos/hens-under-trees.jpg"
+            alt="Brown hens standing under trees on the farm"
+            width={360}
+            height={540}
+            className="col-span-2 row-span-2 h-full w-full rounded-2xl object-cover object-[center_65%]"
+          />
           <Image
             src="/photos/hens-in-shade.jpg"
             alt="Brown hens in the shade of trees on the farm"
             width={360}
             height={540}
-            className="h-auto w-full rounded-2xl"
+            className="h-full w-full rounded-xl object-cover"
           />
           <Image
             src="/photos/chicks-heat-lamp.jpg"
             alt="Chicks under a heat lamp on the farm"
             width={360}
             height={540}
-            className="h-auto w-full rounded-2xl"
+            className="h-full w-full rounded-xl object-cover"
           />
         </div>
-        <div className="grid grid-cols-2 gap-3 px-5 pt-5">
-          <div className="rounded-2xl bg-white px-4 py-3">
-            <p className="text-xs text-sage">Price</p>
-            <p className="font-serif text-2xl text-forest">$12</p>
-          </div>
-          <div className="rounded-2xl bg-white px-4 py-3">
-            <p className="text-xs text-sage">First eggs</p>
-            <p className="font-serif text-2xl text-forest">{LAYING_START}</p>
-          </div>
-        </div>
-        <div className="px-5 pt-5">
-          <Link
-            href="/signup"
-            className="flex h-12 w-full items-center justify-center rounded-full bg-forest text-base font-medium text-white no-underline"
-          >
-            {ordering ? "Order eggs" : "Join"}
-          </Link>
-        </div>
+        {!ordering && (
+          <p className="mt-4 text-sm leading-relaxed text-ink/80">
+            Outside Ponte Vedra Beach? Sign up and we’ll let you know when we deliver to your area.
+          </p>
+        )}
       </section>
       <div className="hidden md:block">
       <section className="mx-auto grid max-w-[1200px] items-center gap-10 px-5 py-14 md:grid-cols-[1.05fr_0.95fr] md:gap-16 md:px-8 md:py-24">
