@@ -1,3 +1,4 @@
+import { FaqList } from "@/components/faq-list";
 import Image from "next/image";
 import Link from "next/link";
 import { connection } from "next/server";
@@ -146,6 +147,10 @@ export default async function HomePage() {
             Outside Ponte Vedra Beach? Sign up and we’ll let you know when we deliver to your area.
           </p>
         )}
+      </section>
+      <section id="faq" aria-labelledby="faq-heading" className="mx-5 mt-4 pb-6 md:hidden">
+        <h2 id="faq-heading" className="mb-5 font-serif text-4xl text-forest">FAQ</h2>
+        <FaqList />
       </section>
       <div className="hidden md:block">
       <section className="mx-auto grid max-w-[1200px] items-start gap-8 px-8 pt-6 pb-10 grid-cols-[1.05fr_0.95fr] lg:gap-16">
