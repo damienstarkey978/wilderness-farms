@@ -29,18 +29,48 @@ const steps = [
 
 const cards = [
   {
-    title: "Locally Raised",
-    body: "Eggs from our small farm in Ponte Vedra Beach, for neighbors close by.",
+    title: "Organic gardening",
+    body: "Between harvests, we grow organic cover crops. Their roots hold soil in place while their leaves give our hens fresh greens.",
   },
   {
-    title: "Delivered to Your Door",
-    body: "Eggs delivered to your doorstep on Mondays and Wednesdays.",
+    title: "Regenerative agriculture",
+    body: "Our hens scratch through fallen leaves and leave manure behind. Soil organisms break it all down, returning nutrients to the soil for the next crop.",
   },
   {
-    title: "Simple and Fresh",
-    body: "$12 per dozen with free delivery. The minimum is 2 dozen. Joining the list is free.",
+    title: "Agroforestry",
+    body: "Chestnut and mulberry trees grow above banana plants and berry bushes. Together, these layers create shady places for our hens to forage.",
+  },
+  {
+    title: "Silvopasture",
+    body: "We raise our flock among trees and pasture grasses. As the day warms up, our hens can move from sunny patches to cooler ground under the trees.",
   },
 ];
+
+function HensMenu() {
+  return (
+    <section className="mx-auto max-w-[1200px] px-5 pt-8 md:px-8 md:py-20">
+      <div className="grid items-center gap-10 md:grid-cols-[1.1fr_0.9fr]">
+        <div>
+          <h2 className="font-serif text-4xl leading-tight text-forest md:text-5xl">What’s on the hens’ menu?</h2>
+          <p className="mt-4 leading-relaxed text-ink/80 md:text-lg">
+            Our food forests grow mulberries, blueberries, blackberries, elderberries, bananas, chestnuts, apples, peaches, plums, pears, citrus fruits and more. Our hens scratch through leaves for insects, peck at fallen fruit and forage on seasonal cover crops. We supplement their diet with certified organic feed.
+          </p>
+        </div>
+        <div className="photo-frame hidden md:block">
+          <Image src="/photos/breakfast.jpg" alt="Scrambled eggs, toast, and berries on a plate" width={1200} height={900} className="h-full w-full object-cover" />
+        </div>
+      </div>
+      <div className="mt-6 grid gap-4 sm:grid-cols-2 md:mt-10">
+        {cards.map((card) => (
+          <article key={card.title} className="soft-card p-5 md:p-6">
+            <h3 className="font-serif text-2xl text-forest">{card.title}</h3>
+            <p className="mt-2 leading-relaxed text-ink/75">{card.body}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
 
 function FarmHighlights() {
   const features = [
@@ -139,9 +169,9 @@ export default async function HomePage() {
           className="mt-5 h-auto w-full rounded-2xl"
         />
         <p className="mt-4 leading-relaxed text-ink/80">Now we’re getting ready to welcome 400 chickens. Each day, they’ll be free to wander from sunny fields of organically grown cover crops into the cool shade of the food forest, pecking at greens, scratching through fallen leaves, and hunting for insects beneath the trees.</p>
-        <p className="mt-4 leading-relaxed text-ink/80">Bringing trees, forage, and animals together on the same land is called silvopasture. For our flock, it means room to roam and a choice of sun or shade throughout the day.</p>
-        <p className="mt-4 leading-relaxed text-ink/80">Our chickens get most of their food by foraging for greens, seeds, and insects. We round out their diet with certified organic feed. We’ve never used pesticides on our plants or crops, including the cover crops our hens eat.</p>
+        <p className="mt-4 leading-relaxed text-ink/80">Our chickens get most of their food by foraging. We’ve never used pesticides on our plants or crops, including the cover crops our hens eat.</p>
       </section>
+      <div className="md:hidden"><HensMenu /></div>
       <section id="how-it-works" aria-labelledby="how-heading" className="mx-5 mt-7 border-t border-beige pt-6 pb-5 md:hidden">
         <h2 id="how-heading" className="font-serif text-4xl text-forest">How It Works</h2>
         {!ordering && (
@@ -219,32 +249,7 @@ export default async function HomePage() {
       </section>
 
       <div className="px-8"><FarmHighlights /></div>
-      <section className="mx-auto grid max-w-[1200px] items-center gap-10 px-5 py-16 md:grid-cols-[1.1fr_0.9fr] md:px-8 md:py-28">
-        <div>
-          <h2 className="font-serif text-4xl leading-tight text-forest md:text-5xl">Better Mornings Start at the Farm.</h2>
-          <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink/80">
-            There&apos;s something special about knowing where your food comes from. At Wilderness Farms, we&apos;re
-            bringing fresh eggs and a little piece of farm life straight to our neighbors in Ponte Vedra Beach.
-          </p>
-          <div className="mt-8 grid gap-4 sm:grid-cols-3">
-            {cards.map((card) => (
-              <article key={card.title} className="soft-card p-5">
-                <h3 className="font-serif text-2xl text-forest">{card.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-ink/75">{card.body}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-        <div className="photo-frame">
-          <Image
-            src="/photos/breakfast.jpg"
-            alt="Scrambled eggs, toast, and berries on a plate"
-            width={1200}
-            height={900}
-            className="h-full w-full object-cover"
-          />
-        </div>
-      </section>
+      <HensMenu />
 
       <section className="bg-white">
         <div className="mx-auto max-w-[1200px] px-5 py-16 md:px-8 md:py-28">
