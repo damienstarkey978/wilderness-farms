@@ -33,7 +33,7 @@ export default async function SignupPage(props: {
         </h1>
         <p className="mt-5 text-lg leading-relaxed text-ink/80">
           {greenlit
-            ? "Choose a day, Monday through Saturday, and pay by card. Nothing is charged unless Stripe confirms the payment."
+            ? "Choose Monday or Wednesday and pay by card. Nothing is charged unless Stripe confirms the payment."
             : `Name, email, ZIP, and at least 2 dozen. First eggs are expected ${LAYING_START}. $12 a dozen. First deliveries are only in Ponte Vedra Beach. We may expand later. If you live outside Ponte Vedra Beach, you can still sign up, and we will alert you when we serve your area. Joining is free and does not reserve eggs.`}
         </p>
       </div>
@@ -45,7 +45,7 @@ export default async function SignupPage(props: {
           </h1>
           <p className="mt-2 mb-5 text-base leading-relaxed text-ink/75 md:hidden">
             {greenlit
-              ? "Monday through Saturday. Nothing is charged unless the card payment goes through."
+              ? "Mondays and Wednesdays. Nothing is charged unless the card payment goes through."
               : `Name, email, ZIP, and at least 2 dozen. $12 a dozen. Free to join. First eggs expected ${LAYING_START}. First deliveries are only in Ponte Vedra Beach. We may expand later. If you live outside Ponte Vedra Beach, you can still sign up, and we will alert you when we serve your area.`}
           </p>
           <SignupForm

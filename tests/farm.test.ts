@@ -27,7 +27,7 @@ function request(overrides: Partial<RequestInput> = {}): RequestInput {
     address: "18 Ocean Blvd, Ponte Vedra Beach, FL 32082",
     dozens: 2,
     cadence: "weekly",
-    weekday: "tue",
+    weekday: "wed",
     ...overrides,
   };
 }
@@ -75,7 +75,7 @@ test("outside and regular Ponte Vedra addresses are flagged and still saved", ()
 
 test("refuses a waitlist ask over the day's promise", () => {
   const farm = tempFarm();
-  const refused = placeInterest(farm, request({ dozens: 30, weekday: "tue" }));
+  const refused = placeInterest(farm, request({ dozens: 30, weekday: "wed" }));
   assert.equal(refused.ok, false);
   if (refused.ok) return;
   assert.equal(refused.code, "capacity");
@@ -183,7 +183,7 @@ test("early access rejects a missing ZIP and an over-cap estimate", () => {
   sundayForm.set("weekday", "sun");
   const sunday = parseEarlyAccess(sundayForm);
   assert.equal(sunday.ok, false);
-  const over = placeEarlyAccess(farm, early({ email: "e@example.com", weekday: "tue", dozens: 30 }));
+  const over = placeEarlyAccess(farm, early({ email: "e@example.com", weekday: "wed", dozens: 30 }));
   assert.equal(over.ok, false);
   if (!over.ok) assert.equal(over.code, "capacity");
   assert.equal(farm.listSignups().length, 0);
@@ -211,7 +211,7 @@ test("refuses Sunday and incomplete fields", () => {
   form.set("weekday", "sun");
   const parsed = parseForm(form);
   assert.equal(parsed.ok, false);
-  if (!parsed.ok) assert.match(parsed.error, /Sunday/);
+  if (!parsed.ok) assert.match(parsed.error, /Monday or Wednesday/);
 
   const missing = placeInterest(tempFarm(), request({ email: "not-an-email" }));
   assert.equal(missing.ok, false);
@@ -269,14 +269,14 @@ test("paid checkout reserves capacity and a second ask over the cap is refused",
     return jsonResponse({ error: { message: "unexpected" } }, 500);
   };
 
-  const started = await placeOrder(farm, request({ dozens, weekday: "tue", cadence: "weekly" }), {
+  const started = await placeOrder(farm, request({ dozens, weekday: "wed", cadence: "weekly" }), {
     origin: "http://localhost:3000",
     fetchImpl,
   });
   assert.equal(started.ok, true);
   if (!started.ok) return;
   assert.equal(started.url, "https://checkout.stripe.com/c/pay/cs_test_paid");
-  assert.equal(farm.capacity().find((day) => day.weekday === "tue")?.remaining, 5);
+  assert.equal(farm.capacity().find((day) => day.weekday === "wed")?.remaining, 5);
 
   const unpaid = await settleCheckout(farm, "cs_test_paid", async () =>
     jsonResponse({
@@ -302,7 +302,7 @@ test("paid checkout reserves capacity and a second ask over the cap is refused",
   if (paid.ok) assert.equal(paid.signup.status, "confirmed");
 
   let secondCall = false;
-  const over = await placeOrder(farm, request({ dozens: 6, weekday: "tue", email: "next@example.com" }), {
+  const over = await placeOrder(farm, request({ dozens: 6, weekday: "wed", email: "next@example.com" }), {
     origin: "http://localhost:3000",
     fetchImpl: async () => {
       secondCall = true;
@@ -315,10 +315,10 @@ test("paid checkout reserves capacity and a second ask over the cap is refused",
     assert.match(over.error, /5 dozen left/);
   }
   assert.equal(secondCall, false);
-  assert.equal(farm.capacity().find((day) => day.weekday === "tue")?.remaining, 5);
+  assert.equal(farm.capacity().find((day) => day.weekday === "wed")?.remaining, 5);
 
   farm.cancel(started.signup.id);
-  assert.equal(farm.capacity().find((day) => day.weekday === "tue")?.remaining, 25);
+  assert.equal(farm.capacity().find((day) => day.weekday === "wed")?.remaining, 25);
 
   if (previous === undefined) delete process.env.STRIPE_SECRET_KEY;
   else process.env.STRIPE_SECRET_KEY = previous;
@@ -341,7 +341,7 @@ test("one-time order counts until it is marked delivered, and expired holds drop
       metadata: {},
     });
   };
-  const started = await placeOrder(farm, request({ dozens: 2, weekday: "fri", cadence: "one_time" }), {
+  const started = await placeOrder(farm, request({ dozens: 2, weekday: "wed", cadence: "one_time" }), {
     origin: "http://localhost:3000",
     fetchImpl,
     now,
@@ -350,20 +350,20 @@ test("one-time order counts until it is marked delivered, and expired holds drop
   if (!started.ok) return;
   const paid = await settleCheckout(farm, "cs_test_once", fetchImpl);
   assert.equal(paid.ok, true);
-  assert.equal(farm.capacity(now).find((day) => day.weekday === "fri")?.remaining, 23);
+  assert.equal(farm.capacity(now).find((day) => day.weekday === "wed")?.remaining, 23);
   farm.fulfill(started.signup.id);
-  assert.equal(farm.capacity(now).find((day) => day.weekday === "fri")?.remaining, 25);
+  assert.equal(farm.capacity(now).find((day) => day.weekday === "wed")?.remaining, 25);
 
-  const hold = await placeOrder(farm, request({ dozens: 4, weekday: "sat", email: "hold@example.com" }), {
+  const hold = await placeOrder(farm, request({ dozens: 4, weekday: "wed", email: "hold@example.com" }), {
     origin: "http://localhost:3000",
     fetchImpl: async () =>
       jsonResponse({ id: "cs_test_hold", url: "https://checkout.stripe.com/c/pay/cs_test_hold" }),
     now,
   });
   assert.equal(hold.ok, true);
-  assert.equal(farm.capacity(now).find((day) => day.weekday === "sat")?.remaining, 21);
+  assert.equal(farm.capacity(now).find((day) => day.weekday === "wed")?.remaining, 21);
   const later = new Date(now.getTime() + 31 * 60 * 1000);
-  assert.equal(farm.capacity(later).find((day) => day.weekday === "sat")?.remaining, 25);
+  assert.equal(farm.capacity(later).find((day) => day.weekday === "wed")?.remaining, 25);
   delete process.env.STRIPE_SECRET_KEY;
   farm.close();
 });
@@ -439,7 +439,7 @@ test("the public waitlist count is real signups only", () => {
       address: "18 Ocean Blvd",
       dozens: 2,
       cadence: "weekly",
-      weekday: "tue",
+      weekday: "wed",
       consent: true,
     });
     assert.equal(real.ok, true);

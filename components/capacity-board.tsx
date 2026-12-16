@@ -8,7 +8,7 @@ export function CapacityBoard({ days, variant = "desk" }: { days: CapacityDay[];
           Dozen left
         </h2>
         <p className="mt-1 text-sm leading-relaxed text-moss">
-          Monday includes Sunday&apos;s lay, so the promise is 50. Every other delivery day is 25. Weekly orders and
+          Monday includes Sunday&apos;s lay, so the promise is 50. Wednesday is 25. Weekly orders and
           one-time orders both count. A waitlist signup does not.
         </p>
         <ol className="mt-4 flex gap-2 overflow-x-auto pb-1">
@@ -39,13 +39,13 @@ export function CapacityBoard({ days, variant = "desk" }: { days: CapacityDay[];
           Dozen left
         </h2>
         <p className="max-w-md text-sm text-moss">
-          Monday includes Sunday&apos;s lay, so the promise is 50. Every other delivery day is 25. Weekly
+          Monday includes Sunday&apos;s lay, so the promise is 50. Wednesday is 25. Weekly
           orders and one-time orders both count. A waitlist signup does not.
         </p>
       </div>
-      <ol className="grid grid-cols-2 gap-3 md:grid-cols-6">
+      <ol className="grid grid-cols-2 gap-3">
         {days.map((day) => (
-          <li key={day.weekday} className={`day-card ${day.weekday === "mon" ? "monday col-span-2 md:col-span-1" : ""}`}>
+          <li key={day.weekday} className={`day-card ${day.weekday === "mon" ? "monday" : ""}`}>
             <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-moss">{day.label}</p>
             <p className="display mt-1 text-4xl leading-none text-forest">
               {day.remaining === 0 ? "Full" : day.remaining}

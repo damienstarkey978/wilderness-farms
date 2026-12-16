@@ -13,7 +13,7 @@ const items = [
   },
   {
     "question": "Where do you deliver?",
-    "answer": "First deliveries are only in Ponte Vedra Beach, Monday through Saturday. We do not deliver on Sunday. We may expand later."
+    "answer": "First deliveries are only in Ponte Vedra Beach, Mondays and Wednesdays. We may expand later."
   },
   {
     "question": "Does it cost anything to join?",

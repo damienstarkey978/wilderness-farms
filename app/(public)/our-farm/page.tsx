@@ -35,7 +35,7 @@ export default function OurFarmPage() {
             <h2 className="font-serif text-4xl text-forest">What to expect</h2>
             <ul className="mt-5 space-y-3 text-base leading-relaxed text-ink/80">
               <li>Local delivery in Ponte Vedra Beach.</li>
-              <li>Monday through Saturday. No Sunday route.</li>
+              <li>Mondays and Wednesdays.</li>
               <li>$12 per dozen. The minimum is 2 dozen.</li>
               <li>First eggs expected {LAYING_START}.</li>
               <li>The early access list is free and does not reserve eggs.</li>

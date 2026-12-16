@@ -34,7 +34,7 @@ const cards = [
   },
   {
     title: "Delivered to Your Door",
-    body: "A dozen brought to your doorstep, Monday through Saturday.",
+    body: "Eggs delivered to your doorstep on Mondays and Wednesdays.",
   },
   {
     title: "Simple and Fresh",
@@ -152,7 +152,7 @@ export default async function HomePage() {
         <ol className="mt-2 divide-y divide-beige">
           {[
             ["Choose your eggs", "Eggs are $12 per dozen. The minimum order is two dozen."],
-            ["Pick a delivery day", ordering ? "Choose a day from Monday through Saturday." : "When orders open, choose a day from Monday through Saturday."],
+            ["Pick a delivery day", ordering ? "Choose Monday or Wednesday." : "When orders open, choose Monday or Wednesday."],
             ["Get eggs at your door", "We deliver directly to homes in Ponte Vedra Beach."],
           ].map(([title, detail], index) => (
             <li key={title} className="flex gap-3 py-4">

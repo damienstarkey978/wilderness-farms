@@ -24,8 +24,9 @@ export function staffName(id: StaffId): string {
   return STAFF.find((person) => person.id === id)?.name ?? id;
 }
 
-export const WEEKDAYS = ["mon", "tue", "wed", "thu", "fri", "sat"] as const;
-export type Weekday = (typeof WEEKDAYS)[number];
+const CALENDAR_DAYS = ["mon", "tue", "wed", "thu", "fri", "sat"] as const;
+export type Weekday = (typeof CALENDAR_DAYS)[number];
+export const WEEKDAYS: readonly Weekday[] = ["mon", "wed"];
 export type Cadence = "weekly" | "one_time";
 
 export const WEEKDAY_LABEL: Record<Weekday, string> = {
@@ -37,7 +38,7 @@ export const WEEKDAY_LABEL: Record<Weekday, string> = {
   sat: "Saturday",
 };
 
-/** Monday includes Sunday's lay. Tue–Sat are one day's production. */
+/** Monday includes Sunday's lay. Wednesday is one day's production. */
 export const CAPS: Record<Weekday, number> = {
   mon: 50,
   tue: 25,

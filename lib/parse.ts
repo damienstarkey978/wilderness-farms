@@ -43,7 +43,7 @@ export function validateRequest(input: RequestInput): { ok: true } | FieldError 
     return {
       ok: false,
       code: "validation",
-      error: "Delivery is Monday through Saturday. Sunday is not a delivery day.",
+      error: "Choose Monday or Wednesday as your delivery day.",
     };
   }
   if (!Number.isInteger(input.dozens) || input.dozens < MIN_DOZENS) {
@@ -104,7 +104,7 @@ export function validateEarlyAccess(input: EarlyAccessInput): { ok: true } | Fie
     return {
       ok: false,
       code: "validation",
-      error: "Delivery is Monday through Saturday. Sunday is not a delivery day.",
+      error: "Choose Monday or Wednesday as your delivery day.",
     };
   }
   if (input.cadence && !isCadence(input.cadence)) {

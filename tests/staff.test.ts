@@ -24,7 +24,7 @@ function request(overrides: Partial<RequestInput> = {}): RequestInput {
     address: "18 Ocean Blvd, Ponte Vedra Beach, FL 32082",
     dozens: 2,
     cadence: "one_time",
-    weekday: "tue",
+    weekday: "wed",
     ...overrides,
   };
 }
@@ -146,38 +146,38 @@ test("carton count can be set and adjusted, and cannot go below zero", () => {
 
 test("marking a paid order delivered shows Delivered and frees only the one-time dozen", () => {
   const farm = tempFarm();
-  const once = confirm(farm, request({ cadence: "one_time", dozens: 4, weekday: "tue" }));
+  const once = confirm(farm, request({ cadence: "one_time", dozens: 4, weekday: "wed" }));
   const weekly = confirm(
     farm,
     request({
       cadence: "weekly",
       dozens: 3,
-      weekday: "tue",
+      weekday: "wed",
       email: "weekly@example.com",
       name: "June Beach",
       address: "4 Corona Rd, Ponte Vedra Beach, FL 32082",
     }),
   );
   const interest = farm.insertWaitlist(request({ email: "wait@example.com", name: "Pat Wait", dozens: 2 }));
-  assert.equal(farm.capacity().find((day) => day.weekday === "tue")?.remaining, 18);
+  assert.equal(farm.capacity().find((day) => day.weekday === "wed")?.remaining, 18);
 
-  readyDay(farm, "2026-11-17");
-  const refused = markStopDelivered(farm, interest.id, "2026-11-17");
+  readyDay(farm, "2026-11-18");
+  const refused = markStopDelivered(farm, interest.id, "2026-11-18");
   assert.equal(refused.ok, false);
   assert.equal(showsDelivered(interest, null), false);
 
-  const deliveredOnce = markStopDelivered(farm, once.id, "2026-11-17");
+  const deliveredOnce = markStopDelivered(farm, once.id, "2026-11-18");
   assert.equal(deliveredOnce.ok, true);
   if (deliveredOnce.ok) {
     assert.equal(deliveredOnce.signup.status, "fulfilled");
     assert.equal(showsDelivered(deliveredOnce.signup, farm.latestDeliveryOn(once.id)), true);
   }
-  assert.equal(farm.capacity().find((day) => day.weekday === "tue")?.remaining, 22);
+  assert.equal(farm.capacity().find((day) => day.weekday === "wed")?.remaining, 22);
 
-  const deliveredWeekly = markStopDelivered(farm, weekly.id, "2026-11-17");
+  const deliveredWeekly = markStopDelivered(farm, weekly.id, "2026-11-18");
   assert.equal(deliveredWeekly.ok, true);
   if (deliveredWeekly.ok) assert.equal(deliveredWeekly.signup.status, "confirmed");
-  assert.equal(farm.capacity().find((day) => day.weekday === "tue")?.remaining, 22);
+  assert.equal(farm.capacity().find((day) => day.weekday === "wed")?.remaining, 22);
   assert.equal(showsDelivered(weekly, farm.latestDeliveryOn(weekly.id)), true);
 
   const sunday = markStopDelivered(farm, weekly.id, "2026-11-15");
@@ -197,18 +197,19 @@ test("a delivery day lists paid stops in order and says nothing when the day is 
       address: "4 Corona Rd, Ponte Vedra Beach, FL 32082",
     }),
   );
-  const empty = buildRoute(farm, "2026-11-18");
+  assert.equal(buildRoute(farm, "2026-11-17").ok, false);
+  const empty = buildRoute(farm, "2026-11-16");
   assert.equal(empty.ok, true);
   if (empty.ok) {
     assert.equal(empty.stops.length, 0);
     assert.equal(empty.gpsUrl, null);
   }
 
-  const blocked = markStopDelivered(farm, first.id, "2026-11-17");
+  const blocked = markStopDelivered(farm, first.id, "2026-11-18");
   assert.equal(blocked.ok, false);
-  readyDay(farm, "2026-11-17");
+  readyDay(farm, "2026-11-18");
 
-  const before = buildRoute(farm, "2026-11-17");
+  const before = buildRoute(farm, "2026-11-18");
   assert.equal(before.ok, true);
   if (!before.ok) return;
   assert.deepEqual(
@@ -219,8 +220,8 @@ test("a delivery day lists paid stops in order and says nothing when the day is 
   assert.equal(before.gpsUrl, followGpsUrl("4 Corona Rd, Ponte Vedra Beach, FL 32082"));
   assert.equal(before.ready, true);
 
-  reorderStop(farm, "2026-11-17", second.id, "down");
-  const after = buildRoute(farm, "2026-11-17");
+  reorderStop(farm, "2026-11-18", second.id, "down");
+  const after = buildRoute(farm, "2026-11-18");
   assert.equal(after.ok, true);
   if (!after.ok) return;
   assert.deepEqual(
@@ -229,8 +230,8 @@ test("a delivery day lists paid stops in order and says nothing when the day is 
   );
   assert.equal(after.gpsUrl, followGpsUrl("18 Ocean Blvd, Ponte Vedra Beach, FL 32082"));
 
-  markStopDelivered(farm, first.id, "2026-11-17");
-  const driven = buildRoute(farm, "2026-11-17");
+  markStopDelivered(farm, first.id, "2026-11-18");
+  const driven = buildRoute(farm, "2026-11-18");
   assert.equal(driven.ok, true);
   if (!driven.ok) return;
   const ada = driven.stops.find((stop) => stop.signup.id === first.id);
@@ -245,22 +246,22 @@ test("a delivery day lists paid stops in order and says nothing when the day is 
 test("the shared checklist blocks the route until the day is checked, and a new day starts open", () => {
   const farm = tempFarm();
   const order = confirm(farm, request());
-  const early = startStop(farm, order.id, "2026-11-17", "hollis");
+  const early = startStop(farm, order.id, "2026-11-18", "hollis");
   assert.equal(early.ok, false);
 
-  const feed = setDayTask(farm, "2026-11-17", "feed", "gavin", true);
+  const feed = setDayTask(farm, "2026-11-18", "feed", "gavin", true);
   assert.equal(feed.ok, true);
-  assert.equal(farm.dayTasks("2026-11-17")[0]?.staffId, "gavin");
-  assert.equal(farm.dayTasks("2026-11-18").length, 0);
+  assert.equal(farm.dayTasks("2026-11-18")[0]?.staffId, "gavin");
+  assert.equal(farm.dayTasks("2026-11-16").length, 0);
 
-  readyDay(farm, "2026-11-17");
-  assert.equal(startStop(farm, order.id, "2026-11-17", "hollis").ok, true);
+  readyDay(farm, "2026-11-18");
+  assert.equal(startStop(farm, order.id, "2026-11-18", "hollis").ok, true);
   assert.equal(customerArrival(farm, order), "on_the_way");
-  assert.equal(arriveStop(farm, order.id, "2026-11-17", "hollis").ok, true);
+  assert.equal(arriveStop(farm, order.id, "2026-11-18", "hollis").ok, true);
   assert.equal(customerArrival(farm, order), "arrived");
-  const undone = setDayTask(farm, "2026-11-17", "feed", "gavin", false);
+  const undone = setDayTask(farm, "2026-11-18", "feed", "gavin", false);
   assert.equal(undone.ok, false);
-  assert.equal(markStopDelivered(farm, order.id, "2026-11-17").ok, true);
+  assert.equal(markStopDelivered(farm, order.id, "2026-11-18").ok, true);
   const saved = farm.getSignup(order.id);
   assert.equal(saved ? customerArrival(farm, saved) : null, "delivered");
   assert.equal(saved?.status, "fulfilled");

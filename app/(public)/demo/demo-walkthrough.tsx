@@ -17,14 +17,14 @@ type Person = {
 };
 
 const ROUTE: Person[] = [
-  { id: "s1", name: "Sample Sam Shore", address: "101 Sample St, Ponte Vedra Beach, FL 32082", phone: "904-555-0101", dozens: 1, cadence: "Weekly", weekday: "Saturday" },
-  { id: "s2", name: "Demo Dana Dune", address: "202 Demo Dr, Ponte Vedra Beach, FL 32082", phone: "904-555-0102", dozens: 2, cadence: "One time", weekday: "Saturday" },
-  { id: "s3", name: "Test Tess Tide", address: "303 Test Ln, Ponte Vedra Beach, FL 32082", phone: "904-555-0103", dozens: 1, cadence: "Weekly", weekday: "Saturday" },
-  { id: "s4", name: "Fake Finn Foam", address: "404 Fake Ave, Ponte Vedra Beach, FL 32082", phone: "904-555-0104", dozens: 1, cadence: "One time", weekday: "Saturday" },
-  { id: "s5", name: "Pretend Pat Pier", address: "505 Pretend Ct, Ponte Vedra Beach, FL 32082", phone: "904-555-0105", dozens: 1, cadence: "Weekly", weekday: "Saturday" },
-  { id: "s6", name: "Mock Mo Marsh", address: "606 Mock Way, Ponte Vedra Beach, FL 32082", phone: "904-555-0106", dozens: 2, cadence: "One time", weekday: "Saturday" },
-  { id: "s7", name: "Example Evie Egg", address: "707 Example Rd, Ponte Vedra Beach, FL 32082", phone: "904-555-0107", dozens: 1, cadence: "Weekly", weekday: "Saturday" },
-  { id: "s8", name: "Placeholder Pip Palm", address: "808 Placeholder Blvd, Ponte Vedra Beach, FL 32082", phone: "904-555-0108", dozens: 1, cadence: "One time", weekday: "Saturday" },
+  { id: "s1", name: "Sample Sam Shore", address: "101 Sample St, Ponte Vedra Beach, FL 32082", phone: "904-555-0101", dozens: 1, cadence: "Weekly", weekday: "Wednesday" },
+  { id: "s2", name: "Demo Dana Dune", address: "202 Demo Dr, Ponte Vedra Beach, FL 32082", phone: "904-555-0102", dozens: 2, cadence: "One time", weekday: "Wednesday" },
+  { id: "s3", name: "Test Tess Tide", address: "303 Test Ln, Ponte Vedra Beach, FL 32082", phone: "904-555-0103", dozens: 1, cadence: "Weekly", weekday: "Wednesday" },
+  { id: "s4", name: "Fake Finn Foam", address: "404 Fake Ave, Ponte Vedra Beach, FL 32082", phone: "904-555-0104", dozens: 1, cadence: "One time", weekday: "Wednesday" },
+  { id: "s5", name: "Pretend Pat Pier", address: "505 Pretend Ct, Ponte Vedra Beach, FL 32082", phone: "904-555-0105", dozens: 1, cadence: "Weekly", weekday: "Wednesday" },
+  { id: "s6", name: "Mock Mo Marsh", address: "606 Mock Way, Ponte Vedra Beach, FL 32082", phone: "904-555-0106", dozens: 2, cadence: "One time", weekday: "Wednesday" },
+  { id: "s7", name: "Example Evie Egg", address: "707 Example Rd, Ponte Vedra Beach, FL 32082", phone: "904-555-0107", dozens: 1, cadence: "Weekly", weekday: "Wednesday" },
+  { id: "s8", name: "Placeholder Pip Palm", address: "808 Placeholder Blvd, Ponte Vedra Beach, FL 32082", phone: "904-555-0108", dozens: 1, cadence: "One time", weekday: "Wednesday" },
 ];
 
 const EXTRA_WAITLIST: Person[] = [
@@ -72,7 +72,7 @@ export function DemoWalkthrough() {
         phone: "904-555-0199",
         dozens: 2,
         cadence: "Weekly",
-        weekday: "Saturday",
+        weekday: "Wednesday",
       },
       ...current,
     ]);
@@ -119,7 +119,7 @@ export function DemoWalkthrough() {
         </span>
       </div>
       <p className="text-sm leading-relaxed text-moss">
-        Sample Ponte Vedra Beach names only. Nothing here is a real customer, and no card is charged. Saturday holds{" "}
+        Sample Ponte Vedra Beach names only. Nothing here is a real customer, and no card is charged. Wednesday holds{" "}
         {saturdayDozen} dozen of 25.
       </p>
 
@@ -166,7 +166,7 @@ export function DemoWalkthrough() {
         </button>
         {showOrder ? (
           <div className="grid gap-3 rounded-2xl bg-paper p-4">
-            <p className="text-sm">Saturday · 2 dozen · $24. Sample Sam Shore is already a stop.</p>
+            <p className="text-sm">Wednesday · 2 dozen · $24. Sample Sam Shore is already a stop.</p>
             <p className="text-sm font-semibold">Payments are not configured. Nothing will be charged.</p>
             <button
               type="button"
@@ -208,7 +208,7 @@ export function DemoWalkthrough() {
         <ul className="grid gap-2 text-sm">
           <li className="rounded-2xl bg-paper px-3 py-2">Out · Feed · $42.00 · Sample feed sack</li>
           <li className="rounded-2xl bg-paper px-3 py-2">Out · Cartons · $18.00 · Sample carton bundle</li>
-          <li className="rounded-2xl bg-paper px-3 py-2">Out · Gas · $15.00 · Sample Saturday gas</li>
+          <li className="rounded-2xl bg-paper px-3 py-2">Out · Gas · $15.00 · Sample Wednesday gas</li>
         </ul>
         <h3 className="text-lg font-semibold">Weekly cash check</h3>
         <ul className="grid gap-2 text-sm">
@@ -219,7 +219,7 @@ export function DemoWalkthrough() {
 
       <section id="route" className="grid gap-3">
         <Caption>The day’s stops, in driving order. Follow on GPS opens the next stop.</Caption>
-        <h2 className="text-xl font-semibold text-forest-deep">Saturday route</h2>
+        <h2 className="text-xl font-semibold text-forest-deep">Wednesday route</h2>
         <p className="text-sm leading-relaxed">
           Same eight sample stops, ordered by street and house number. These street names are fake, so Maps may not
           find them. The list is still here.

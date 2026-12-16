@@ -14,7 +14,7 @@ const steps = [
   },
   {
     title: "Select a delivery day",
-    body: "Delivery days are Monday through Saturday. We do not deliver on Sunday. A preferred day on the waitlist is a note, not a reservation.",
+    body: "Delivery days are Mondays and Wednesdays. A preferred day on the waitlist is a note, not a reservation.",
     image: "/photos/hands-eggs.jpg",
     alt: "Hands lifting brown eggs from straw",
   },
@@ -28,8 +28,7 @@ const steps = [
 
 const facts = [
   ["Area", "Ponte Vedra Beach"],
-  ["Days", "Monday–Saturday"],
-  ["Sunday", "No delivery"],
+  ["Days", "Monday and Wednesday"],
   ["Price", "$12 per dozen"],
   ["First eggs", LAYING_START],
 ];

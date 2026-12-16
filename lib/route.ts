@@ -40,7 +40,7 @@ export function buildRoute(
   | { ok: false; error: string } {
   const weekday = weekdayOf(date);
   if (!weekday) return { ok: false, error: "Pick a delivery date." };
-  if (!isDeliveryWeekday(weekday)) return { ok: false, error: "No deliveries on Sunday." };
+  if (!isDeliveryWeekday(weekday)) return { ok: false, error: "We deliver only on Mondays and Wednesdays." };
 
   const byId = new Map<string, Signup>();
   for (const signup of farm.confirmedOrders(weekday)) byId.set(signup.id, signup);
@@ -182,7 +182,7 @@ export function markStopDelivered(
 ): { ok: true; signup: Signup } | { ok: false; error: string } {
   const weekday = weekdayOf(deliveredOn);
   if (!weekday) return { ok: false, error: "Pick the delivery date." };
-  if (!isDeliveryWeekday(weekday)) return { ok: false, error: "No deliveries on Sunday." };
+  if (!isDeliveryWeekday(weekday)) return { ok: false, error: "We deliver only on Mondays and Wednesdays." };
   if (!farm.checklistComplete(deliveredOn)) return { ok: false, error: CHECKLIST_BLOCK };
   const signup = farm.getSignup(signupId);
   if (!signup || signup.kind !== "order") {
