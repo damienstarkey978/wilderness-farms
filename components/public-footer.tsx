@@ -5,14 +5,24 @@ const LINKS = [
   { href: "/our-farm", label: "Our Farm" },
   { href: "/how-it-works", label: "How It Works" },
   { href: "/faq", label: "FAQ" },
-  { href: "/signup", label: "Join Early Access" },
+  { href: "/signup", label: "Join the Free Waitlist" },
   { href: "/staff", label: "Staff" },
 ];
 
 export function PublicFooter() {
   return (
-    <footer className="hidden border-t border-beige bg-cream md:block">
-      <div className="mx-auto flex max-w-[1200px] flex-col gap-8 px-5 py-14 md:flex-row md:items-end md:justify-between md:px-8 md:py-16">
+    <footer className="border-t border-beige bg-cream">
+      <section id="contact" aria-labelledby="contact-title" className="mx-auto flex max-w-[1200px] flex-col items-center gap-4 px-5 py-8 text-center text-forest md:flex-row md:justify-between md:px-8 md:py-10 md:text-left">
+        <div>
+          <h2 id="contact-title" className="font-serif text-3xl">Contact the Farm</h2>
+          <p className="mt-1 text-sm text-ink/75">Wilderness Farms · Ponte Vedra Beach, FL</p>
+        </div>
+        <address className="flex flex-col items-center gap-x-8 text-base font-medium not-italic md:items-end lg:flex-row lg:items-center">
+          <a className="inline-flex min-h-11 items-center underline decoration-gold underline-offset-4" href="tel:+19045213799">904-521-3799</a>
+          <a className="inline-flex min-h-11 items-center break-all underline decoration-gold underline-offset-4" href="mailto:wildernessfarmspv@gmail.com">wildernessfarmspv@gmail.com</a>
+        </address>
+      </section>
+      <div className="mx-auto hidden max-w-[1200px] gap-8 border-t border-beige px-8 py-8 md:flex md:items-end md:justify-between">
         <div>
           <p className="font-serif text-3xl text-forest">Wilderness Farms</p>
           <p className="mt-3 max-w-md text-sm leading-relaxed text-ink/75">

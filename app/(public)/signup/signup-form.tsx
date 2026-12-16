@@ -164,9 +164,9 @@ export function SignupForm({
           type="submit"
           disabled={pending}
         >
-          {pending ? "Saving…" : "Join the Early Access List"}
+          {pending ? "Saving…" : "Join the Free Waitlist"}
         </button>
-        <p className="text-sm text-ink/65">Free to join. No payment required. No eggs are held.</p>
+        <p className="text-sm text-ink/65">No payment required. No commitment. No spam. Joining doesn’t reserve eggs.</p>
       </form>
     );
   }

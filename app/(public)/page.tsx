@@ -42,6 +42,25 @@ const cards = [
   },
 ];
 
+function FarmHighlights() {
+  const features = [
+    ["No pesticides used on our crops", "M12 22V12M12 17C4 17 3 12 3 8c6 0 9 3 9 9ZM12 12c0-7 4-10 10-10 0 6-3 10-10 10Z"],
+    ["Free-range chickens", "M3 8l5 3c3 1 5-1 5-4a3 3 0 0 1 6 0l3 2-3 1c0 6-3 9-8 9S3 15 3 8ZM9 19v3m5-3v3M15 4l-1-2m3 2 1-2m-2 5h.2M7 13q3 4 7 0"],
+    ["Regenerative farming", "M12 18v-7m0 4-3-3m3 2 3-4M8 17a5 5 0 0 1-2-9 6 6 0 0 1 12 0 5 5 0 0 1-2 9M2 21q5-3 10-1t10 0"],
+    ["Locally raised in Ponte Vedra Beach", "M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"],
+  ];
+  return (
+    <ul aria-label="Our farming practices" className="mx-auto grid max-w-[1136px] grid-cols-2 gap-x-3 gap-y-5 border-y border-beige py-5 text-forest md:grid-cols-4 md:py-7">
+      {features.map(([label, path]) => (
+        <li key={label} className="flex flex-col items-center gap-2 text-center">
+          <svg aria-hidden="true" width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d={path} /></svg>
+          <span className="max-w-[12rem] text-balance text-sm font-medium leading-snug md:text-base">{label}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export default async function HomePage() {
   await connection();
   const farm = getFarm();
@@ -63,25 +82,29 @@ export default async function HomePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <section className="px-5 pt-5 md:hidden">
         <h1 className="text-balance font-serif text-[clamp(1.875rem,8.6vw,2.625rem)] leading-[1.08] text-forest">
-          Farm Fresh Eggs. Delivered to Your Door.
+          From Our Family Farm to Your Front Door.
         </h1>
         <p className="mt-3 text-base leading-6 text-ink/80">
-          Local delivery in Ponte Vedra Beach. <span className="whitespace-nowrap">$12 a dozen</span>, minimum 2 dozen.
+          Free-range eggs from our 3½-acre farm in Ponte Vedra Beach, where our hens forage beneath the trees and roam through organically grown cover crops.
+        </p>
+        <p className="mt-2 text-sm font-medium text-forest">
+          <span className="whitespace-nowrap">$12 a dozen</span>, minimum 2 dozen.
         </p>
         <Link
           href="/signup"
           className="mt-4 flex min-h-12 w-full items-center justify-center rounded-full bg-forest px-4 py-3 text-base font-medium text-white no-underline active:bg-forest-deep"
         >
-          {ordering ? "Order eggs" : "Sign up for early access"}
+          {ordering ? "Order eggs" : "Join the Free Waitlist"}
         </Link>
         {!ordering && (
-          <p className="mt-2 text-center text-sm text-ink/80">Free to join · First eggs expected {LAYING_START}</p>
+          <p className="mt-2 text-center text-sm text-ink/80">No payment required. No commitment. No spam.<br />First eggs expected {LAYING_START}</p>
         )}
         {waitlistCount >= 25 && !ordering && (
           <p className="mt-1 text-center text-sm text-forest">{waitlistCount} on the list</p>
         )}
       </section>
-      <section id="farm" aria-labelledby="farm-heading" className="mx-5 mt-7 border-t border-beige pt-6 md:hidden">
+      <div className="mt-6 px-5 md:hidden"><FarmHighlights /></div>
+      <section id="farm" aria-labelledby="farm-heading" className="mx-5 pt-6 md:hidden">
         <h2 id="farm-heading" className="font-serif text-4xl text-forest">Our Farm</h2>
         <p className="mt-4 leading-relaxed text-ink/80">Ten years ago, our family started Wilderness Farms on three and a half acres in Ponte Vedra Beach, Florida. We’ve spent the years since tending a small garden and a food forest, where edible plants grow together in layers, from the ground up to the treetops.</p>
         <div className="mt-5 grid h-[clamp(10rem,54vw,16rem)] grid-cols-3 grid-rows-2 gap-2">
@@ -142,7 +165,7 @@ export default async function HomePage() {
           ))}
         </ol>
         <Link href="/signup" className="mt-3 flex min-h-12 items-center justify-center rounded-full bg-forest px-4 py-3 font-medium text-white no-underline">
-          {ordering ? "Order eggs" : "Sign up for early access"}
+          {ordering ? "Order eggs" : "Join the Free Waitlist"}
         </Link>
         {!ordering && (
           <p className="mt-4 text-sm leading-relaxed text-ink/80">
@@ -161,25 +184,24 @@ export default async function HomePage() {
             Locally raised in Ponte Vedra Beach, FL
           </p>
           <h1 className="mt-4 font-serif text-[3.1rem] leading-[1.05] text-forest md:text-5xl lg:text-6xl xl:text-7xl">
-            Farm Fresh Eggs. Delivered to Your Door.
+            From Our Family Farm to Your Front Door.
           </h1>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink/80">
-            Fresh, locally raised eggs from our small family farm, delivered straight to your doorstep. First
-            deliveries are only in Ponte Vedra Beach. We may expand later. If you live outside Ponte Vedra Beach, you
-            can still sign up, and we will alert you when we serve your area.
+            Free-range eggs from our 3½-acre farm in Ponte Vedra Beach, where our hens forage beneath the trees and roam through organically grown cover crops.
           </p>
           <div className="mt-8 flex flex-col flex-wrap gap-3 sm:flex-row sm:items-center">
             <Link
               href="/signup"
               className="inline-flex h-12 items-center justify-center rounded-full bg-forest px-6 text-base font-medium text-white no-underline hover:bg-forest-deep"
             >
-              {ordering ? "Order eggs" : "Join the Early Access List"}
+              {ordering ? "Order eggs" : "Join the Free Waitlist"}
             </Link>
             <Link href="/our-farm" className="inline-flex h-12 items-center justify-center px-3 text-base text-forest no-underline">
               Discover Our Farm →
             </Link>
           </div>
-          <p className="mt-6 text-sm text-ink/70">
+          {!ordering && <p className="mt-3 text-sm text-ink/80">No payment required. No commitment. No spam.</p>}
+          <p className="mt-4 text-sm text-ink/70">
             Launching {LAYING_START} <span className="px-2 text-gold">|</span> $12 per dozen{" "}
             <span className="px-2 text-gold">|</span> Local delivery
           </p>
@@ -196,6 +218,7 @@ export default async function HomePage() {
         </div>
       </section>
 
+      <div className="px-8"><FarmHighlights /></div>
       <section className="mx-auto grid max-w-[1200px] items-center gap-10 px-5 py-16 md:grid-cols-[1.1fr_0.9fr] md:px-8 md:py-28">
         <div>
           <h2 className="font-serif text-4xl leading-tight text-forest md:text-5xl">Better Mornings Start at the Farm.</h2>
@@ -271,9 +294,9 @@ export default async function HomePage() {
             href="/signup"
             className="mt-8 inline-flex h-12 items-center justify-center rounded-full bg-forest px-6 font-medium text-white no-underline hover:bg-forest-deep"
           >
-            Join Early Access
+            Join the Free Waitlist
           </Link>
-          <p className="mt-3 text-sm text-ink/70">Free to join. No payment required.</p>
+          <p className="mt-3 text-sm text-ink/70">No payment required. No commitment. No spam.</p>
         </div>
       </section>
 

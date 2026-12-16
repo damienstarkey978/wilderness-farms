@@ -10,6 +10,7 @@ const LINKS = [
   { href: "/our-farm", label: "Our Farm" },
   { href: "/how-it-works", label: "How It Works" },
   { href: "/faq", label: "FAQ" },
+  { href: "#contact", label: "Contact" },
   { href: "/staff", label: "Staff" },
 ];
 
@@ -60,7 +61,7 @@ export function PublicHeader() {
             href="/signup"
             className="inline-flex h-11 items-center justify-center rounded-full bg-forest px-5 text-sm font-medium text-white no-underline hover:bg-forest-deep"
           >
-            Join Early Access
+            Join the Free Waitlist
           </Link>
         </nav>
       </div>

@@ -24,16 +24,16 @@ export function EarlyAccessBand() {
           Your Breakfast Is About to Get Better.
         </h2>
         <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-cream/85 md:text-lg">
-          Our first eggs are expected in March 2027. Join our early access list and we&apos;ll let you know when
+          Our first eggs are expected in March 2027. Join our free waitlist and we&apos;ll let you know when
           it&apos;s time to place your first order.
         </p>
         <Link
           href="/signup"
           className="mt-8 inline-flex h-12 items-center justify-center rounded-full bg-gold px-7 text-base font-medium text-ink no-underline hover:bg-[#d4b888]"
         >
-          Save My Spot
+          Join the Free Waitlist
         </Link>
-        <p className="mt-4 text-sm text-cream/70">Joining the list does not guarantee availability or reserve eggs.</p>
+        <p className="mt-4 text-sm text-cream/70">No payment required. No commitment. No spam. Joining doesn’t reserve eggs.</p>
       </div>
     </section>
   );

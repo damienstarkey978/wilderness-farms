@@ -44,7 +44,7 @@ export default function OurFarmPage() {
               href="/signup"
               className="mt-8 inline-flex h-12 items-center justify-center rounded-full bg-forest px-6 font-medium text-white no-underline hover:bg-forest-deep"
             >
-              Join Early Access
+              Join the Free Waitlist
             </Link>
           </div>
           <div className="photo-frame">
