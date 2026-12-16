@@ -6,27 +6,6 @@ import { EarlyAccessBand } from "@/components/early-access-band";
 import { LAYING_START } from "@/lib/constants";
 import { getFarm } from "@/lib/db";
 
-const steps = [
-  {
-    title: "Join the List",
-    body: "Be the first to know when we're ready.",
-    image: "/photos/hands-eggs.jpg",
-    alt: "Hands lifting brown eggs from straw",
-  },
-  {
-    title: "Choose Your Eggs",
-    body: "Order at least 2 dozen of our fresh, local eggs.",
-    image: "/photos/chicks-heat-lamp.jpg",
-    alt: "Chicks under a heat lamp on the farm",
-  },
-  {
-    title: "Enjoy Farm Fresh Delivery",
-    body: "We'll deliver your eggs straight to your door.",
-    image: "/photos/porch-delivery.jpg",
-    alt: "A plain egg carton on a front-porch mat",
-  },
-];
-
 const cards = [
   {
     title: "Organic gardening",
@@ -238,31 +217,6 @@ export default async function HomePage() {
 
       <div className="px-8"><FarmHighlights /></div>
       <HensMenu />
-
-      <section className="bg-white">
-        <div className="mx-auto max-w-[1200px] px-5 py-16 md:px-8 md:py-28">
-          <h2 className="text-center font-serif text-4xl text-forest md:text-5xl">Fresh Eggs in Three Simple Steps.</h2>
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
-            {steps.map((step, index) => (
-              <article key={step.title} className="step-card overflow-hidden">
-                <div className="relative">
-                  <Image src={step.image} alt={step.alt} width={900} height={680} className="aspect-[4/3] w-full object-cover" />
-                  <span className="absolute top-4 left-4 flex h-9 w-9 items-center justify-center rounded-full bg-forest text-sm text-white">
-                    {index + 1}
-                  </span>
-                </div>
-                <div className="p-6">
-                  <h3 className="font-serif text-2xl text-forest">{step.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-ink/75">{step.body}</p>
-                </div>
-              </article>
-            ))}
-          </div>
-          <p className="mx-auto mt-8 max-w-2xl text-center text-sm leading-relaxed text-ink/70">
-            This is the plan, not a booking. Ordering isn&apos;t open yet, and joining the list does not reserve eggs.
-          </p>
-        </div>
-      </section>
 
       <section className="mx-auto grid max-w-[1200px] items-center gap-10 px-5 py-16 md:grid-cols-2 md:px-8 md:py-28">
         <div className="photo-frame">
