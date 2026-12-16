@@ -5,7 +5,7 @@ import { useState } from "react";
 const items = [
   {
     "question": "When will eggs be available?",
-    "answer": "First eggs are expected in March 2027. Joining the list does not reserve eggs or guarantee that a dozen will be available."
+    "answer": "We expect our first eggs in March 2027. If you’re on the waitlist, we’ll email you before deliveries begin to let you know when you can order. Joining the waitlist doesn’t reserve eggs or guarantee availability."
   },
   {
     "question": "How much are the eggs? Is delivery free?",
