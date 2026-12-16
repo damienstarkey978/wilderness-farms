@@ -677,6 +677,31 @@ export class FarmStore {
     return { workDate: text(row, "work_date"), state, staffId: text(row, "staff_id") };
   }
 
+  mailDurable() {
+    return process.env.NODE_ENV !== "production" || (singleton === this && singletonPath === "netlify-db");
+  }
+
+  mailValue(key: string) {
+    return this.db.prepare("SELECT value FROM settings WHERE key = ?").get("mail:" + key)?.value as string | undefined;
+  }
+
+  mailOptOuts() {
+    return new Set(this.db.prepare("SELECT value FROM settings WHERE key LIKE 'mail:off:%'").all().map(row => String(row.value)));
+  }
+
+  mailInsert(key: string, value: string) {
+    return this.db.prepare("INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO NOTHING")
+      .run("mail:" + key, key.startsWith("off:") ? key.slice(4) : value).changes > 0;
+  }
+
+  mailMarkSent(key: string) {
+    this.db.prepare("UPDATE settings SET value = 'ok' WHERE key = ?").run("mail:" + key);
+  }
+
+  mailRelease(key: string) {
+    this.db.prepare("DELETE FROM settings WHERE key = ? AND value = 'pending'").run("mail:" + key);
+  }
+
   listWaitlist(): Signup[] {
     const filter = realWaitlistWhere();
     return this.db

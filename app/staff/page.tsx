@@ -1,3 +1,4 @@
+import { Announcements } from "./announcements-form";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { cookies } from "next/headers";
@@ -91,6 +92,7 @@ export default async function StaffPage() {
       <section className="rounded-[28px] bg-white px-5 py-5 shadow-[0_10px_30px_rgb(37_42_36_/_6%)]">
         <p className="text-xs font-medium tracking-[0.18em] text-sage uppercase">Waitlist</p>
         <h2 className="mt-1 font-serif text-3xl text-forest">{waitlist.length}</h2>
+        <Announcements />
         {waitlist.length === 0 ? (
           <p className="mt-3 text-ink/80">Nobody is on the list yet.</p>
         ) : (

@@ -1,3 +1,4 @@
+import { Unsubscribe } from "@/app/staff/announcements-form";
 import { connection } from "next/server";
 import { SignupForm } from "@/app/(public)/signup/signup-form";
 import { LAYING_START } from "@/lib/constants";
@@ -15,6 +16,7 @@ export default async function SignupPage(props: {
 }) {
   await connection();
   const params = await props.searchParams;
+  if (params.unsubscribe) return <Unsubscribe token={one(params.unsubscribe)} />;
   const farm = getFarm();
   const greenlit = farm.getGreenlit();
   if (one(params.payment) === "canceled") {
