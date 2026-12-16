@@ -146,7 +146,7 @@ export default async function HomePage() {
         <h2 id="how-heading" className="font-serif text-4xl text-forest">How It Works</h2>
         {!ordering && (
           <p className="mt-3 leading-6 text-ink/80">
-            We expect our first eggs in {LAYING_START}. Joining the list is free and doesn’t reserve eggs.
+            We expect our first eggs in {LAYING_START}, and we’ll have room on our delivery routes for a limited number of households. <strong className="text-forest">Join the free waitlist early.</strong> Once it fills up, you may have to wait until next year to sign up. Joining the list doesn’t guarantee delivery.
           </p>
         )}
         <ol className="mt-2 divide-y divide-beige">

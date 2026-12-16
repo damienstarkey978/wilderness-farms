@@ -42,8 +42,7 @@ export default function HowItWorksPage() {
           Fresh Eggs, Delivered Simply.
         </h1>
         <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink/80">
-          When deliveries begin, you choose your eggs, pick a day, and we bring them to your door in Ponte Vedra
-          Beach. While the list is open, these steps are planned operations, not bookable inventory.
+          We expect our first eggs in {LAYING_START}, and we’ll have room on our delivery routes for a limited number of households. <strong className="text-forest">Join the free waitlist early.</strong> Once it fills up, you may have to wait until next year to sign up. Joining the list doesn’t guarantee delivery.
         </p>
         <dl className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {facts.map(([label, value]) => (
