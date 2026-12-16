@@ -92,7 +92,7 @@ function early(overrides: Partial<EarlyAccessInput> = {}): EarlyAccessInput {
     name: "Ada Marsh",
     email: "ada@example.com",
     zip: "32082",
-    phone: "",
+    phone: "904-555-0134",
     address: "",
     dozens: 2,
     cadence: "",
@@ -102,7 +102,7 @@ function early(overrides: Partial<EarlyAccessInput> = {}): EarlyAccessInput {
   };
 }
 
-test("early access saves name, email, and ZIP without reserving eggs", () => {
+test("early access saves name, email, phone, and ZIP without reserving eggs", () => {
   const farm = tempFarm();
   const saved = placeEarlyAccess(farm, early());
   assert.equal(saved.ok, true);
@@ -110,7 +110,7 @@ test("early access saves name, email, and ZIP without reserving eggs", () => {
   assert.equal(saved.signup.kind, "waitlist");
   assert.equal(saved.signup.status, "interest");
   assert.equal(saved.signup.zip, "32082");
-  assert.equal(saved.signup.phone, "");
+  assert.equal(saved.signup.phone, "904-555-0134");
   assert.equal(saved.signup.dozens, 2);
   assert.equal(saved.signup.consent, true);
   assert.equal(saved.signup.addressFlag, "in_area");
@@ -130,6 +130,7 @@ test("signup and orders refuse 1 dozen and a blank dozen count", () => {
   const blank = new FormData();
   blank.set("name", "Ada");
   blank.set("email", "blank@example.com");
+  blank.set("phone", "9045550134");
   blank.set("zip", "32250");
   blank.set("consent", "yes");
   const parsed = parseEarlyAccess(blank);
@@ -172,11 +173,17 @@ test("early access rejects a missing ZIP and an over-cap estimate", () => {
   assert.equal(missing.ok, false);
   const noConsent = placeEarlyAccess(farm, early({ email: "b@example.com", consent: false }));
   assert.equal(noConsent.ok, false);
+  for (const phone of ["", "   "]) {
+    const missingPhone = placeEarlyAccess(farm, early({ phone }));
+    assert.equal(missingPhone.ok, false);
+    if (!missingPhone.ok) assert.match(missingPhone.error, /phone/i);
+  }
   const badPhone = placeEarlyAccess(farm, early({ email: "c@example.com", phone: "123" }));
   assert.equal(badPhone.ok, false);
   const sundayForm = new FormData();
   sundayForm.set("name", "Ada");
   sundayForm.set("email", "sun@example.com");
+  sundayForm.set("phone", "9045550134");
   sundayForm.set("zip", "32082");
   sundayForm.set("consent", "yes");
   sundayForm.set("dozens", "2");
@@ -422,7 +429,7 @@ test("the public waitlist count is real signups only", () => {
       name: "Sample Sam Shore",
       email: "sam@example.com",
       zip: "32082",
-      phone: "",
+      phone: "904-555-0134",
       address: "",
       dozens: 2,
       cadence: "",

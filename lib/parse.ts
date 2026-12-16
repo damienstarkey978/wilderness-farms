@@ -91,11 +91,12 @@ export function validateEarlyAccess(input: EarlyAccessInput): { ok: true } | Fie
   if (!ZIP.test(input.zip.trim())) {
     return { ok: false, code: "validation", error: "Add a 5-digit ZIP code." };
   }
-  if (input.phone.trim()) {
-    const digits = input.phone.replace(/\D/g, "");
-    if (digits.length < 7 || input.phone.length > 40) {
-      return { ok: false, code: "validation", error: "That phone number doesn't look usable." };
-    }
+  if (!input.phone.trim()) {
+    return { ok: false, code: "validation", error: "Enter your phone number to join the waitlist." };
+  }
+  const digits = input.phone.replace(/\D/g, "");
+  if (digits.length < 7 || input.phone.length > 40) {
+    return { ok: false, code: "validation", error: "Enter a phone number with at least 7 digits." };
   }
   if (input.address.trim().length > 400) {
     return { ok: false, code: "validation", error: "That address is too long." };

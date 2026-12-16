@@ -40,7 +40,7 @@ export function SignupForm({
 
   useEffect(() => {
     if (!state || state.ok || !state.error) return;
-    if (/phone|address|dozen|Sunday|delivery day|weekly/i.test(state.error)) setMore(true);
+    if (/address|dozen|Sunday|delivery day|weekly/i.test(state.error)) setMore(true);
   }, [state]);
 
   if (state?.ok && state.kind === "waitlist") {
@@ -61,7 +61,7 @@ export function SignupForm({
     return (
       <form action={action} className={shell}>
         <p className="text-sm leading-relaxed text-ink/70">
-          Name, email, ZIP, and at least 2 dozen are required. A preferred day and weekly or one-time can wait.
+          Name, email, phone number, ZIP, and at least 2 dozen are required. A preferred day and weekly or one-time can wait.
         </p>
         {state && !state.ok ? (
           <p className="rounded-xl bg-[#f8e4d4] px-4 py-3 text-bark" role="alert">
@@ -75,6 +75,10 @@ export function SignupForm({
         <label className="grid gap-1.5 text-sm font-medium">
           Email
           <input name="email" type="email" autoComplete="email" inputMode="email" required maxLength={200} className={fieldClass} />
+        </label>
+        <label className="grid gap-1.5 text-sm font-medium">
+          Phone number (required)
+          <input name="phone" type="tel" autoComplete="tel" inputMode="tel" required minLength={7} maxLength={40} className={fieldClass} />
         </label>
         <label className="grid gap-1.5 text-sm font-medium">
           ZIP code
@@ -124,12 +128,8 @@ export function SignupForm({
         {more ? (
           <div id="optional-details" className="grid gap-5 rounded-2xl bg-cream p-5">
             <p className="text-sm text-ink/70">
-              Phone, address, preferred day, and weekly or one-time are optional. They do not reserve eggs.
+              Address, preferred day, and weekly or one-time are optional. They do not reserve eggs.
             </p>
-            <label className="grid gap-1.5 text-sm font-medium">
-              Phone
-              <input name="phone" type="tel" autoComplete="tel" inputMode="tel" maxLength={40} className={fieldClass} />
-            </label>
             <label className="grid gap-1.5 text-sm font-medium">
               Delivery address
               <textarea name="address" autoComplete="street-address" maxLength={400} rows={3} className={`${fieldClass} h-auto py-3`} />

@@ -36,7 +36,7 @@ export default async function SignupPage(props: {
         <p className="mt-5 text-lg leading-relaxed text-ink/80">
           {greenlit
             ? "Choose Monday or Wednesday and pay by card. Nothing is charged unless Stripe confirms the payment."
-            : `Name, email, ZIP, and at least 2 dozen. First eggs are expected ${LAYING_START}. $12 a dozen with free delivery. We’re starting in Ponte Vedra Beach only. We may expand later. If you live outside Ponte Vedra Beach, you can still sign up, and we will alert you when we serve your area. Joining is free and does not reserve eggs.`}
+            : `Name, email, phone number, ZIP, and at least 2 dozen. First eggs are expected ${LAYING_START}. $12 a dozen with free delivery. We’re starting in Ponte Vedra Beach only. We may expand later. If you live outside Ponte Vedra Beach, you can still sign up, and we will alert you when we serve your area. Joining is free and does not reserve eggs.`}
         </p>
       </div>
       <div className="px-3 pt-3 md:p-0">
@@ -48,7 +48,7 @@ export default async function SignupPage(props: {
           <p className="mt-2 mb-5 text-base leading-relaxed text-ink/75 md:hidden">
             {greenlit
               ? "Mondays and Wednesdays. Nothing is charged unless the card payment goes through."
-              : `Name, email, ZIP, and at least 2 dozen. $12 a dozen with free delivery. Free to join. First eggs expected ${LAYING_START}. We’re starting in Ponte Vedra Beach only. We may expand later. If you live outside Ponte Vedra Beach, you can still sign up, and we will alert you when we serve your area.`}
+              : `Name, email, phone number, ZIP, and at least 2 dozen. $12 a dozen with free delivery. Free to join. First eggs expected ${LAYING_START}. We’re starting in Ponte Vedra Beach only. We may expand later. If you live outside Ponte Vedra Beach, you can still sign up, and we will alert you when we serve your area.`}
           </p>
           <SignupForm
             greenlit={greenlit}
