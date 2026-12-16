@@ -49,15 +49,15 @@ const cards = [
 function HensMenu() {
   return (
     <section className="mx-auto max-w-[1200px] px-5 pt-8 md:px-8 md:py-20">
-      <div className="grid items-center gap-10 md:grid-cols-[1.1fr_0.9fr]">
+      <div className="grid items-center gap-5 md:gap-10 md:grid-cols-[1.1fr_0.9fr]">
         <div>
           <h2 className="font-serif text-4xl leading-tight text-forest md:text-5xl">What’s on the hens’ menu?</h2>
           <p className="mt-4 leading-relaxed text-ink/80 md:text-lg">
             Our food forests grow mulberries, blueberries, blackberries, elderberries, bananas, chestnuts, apples, peaches, plums, pears, citrus fruits and more. Our hens scratch through leaves for insects, peck at fallen fruit and forage on seasonal cover crops. We supplement their diet with certified organic feed.
           </p>
         </div>
-        <div className="photo-frame hidden md:block">
-          <Image src="/photos/breakfast.jpg" alt="Scrambled eggs, toast, and berries on a plate" width={1200} height={900} className="h-full w-full object-cover" />
+        <div className="photo-frame">
+          <Image src="/photos/clover-hens.jpg" alt="White hens nestled among flowering clover" width={1263} height={832} className="h-full w-full object-cover" />
         </div>
       </div>
       <div className="mt-6 grid gap-4 sm:grid-cols-2 md:mt-10">
@@ -137,26 +137,17 @@ export default async function HomePage() {
       <section id="farm" aria-labelledby="farm-heading" className="mx-5 pt-6 md:hidden">
         <h2 id="farm-heading" className="font-serif text-4xl text-forest">Our Farm</h2>
         <p className="mt-4 leading-relaxed text-ink/80">Ten years ago, our family started Wilderness Farms on three and a half acres in Ponte Vedra Beach, Florida. We’ve spent the years since tending a small garden and a food forest, where edible plants grow together in layers, from the ground up to the treetops.</p>
-        <div className="mt-5 grid h-[clamp(10rem,54vw,16rem)] grid-cols-3 grid-rows-2 gap-2">
+        <div className="mt-5 grid h-[clamp(12rem,62vw,20rem)] grid-cols-[0.9fr_1.1fr] grid-rows-2 gap-2">
           <Image
-            src="/photos/hens-under-trees.jpg"
-            alt="Brown hens standing under trees on the farm"
-            width={360}
-            height={540}
-            className="col-span-2 row-span-2 h-full w-full rounded-2xl object-cover object-[center_65%]"
+            src="/photos/pig-perch.jpg" alt="Two hens perched on the back of a black-and-white pig" width={896} height={1170}
+            className="row-span-2 h-full w-full rounded-2xl object-cover"
           />
           <Image
-            src="/photos/hens-feeding.jpg"
-            alt="Brown and white hens gathered around feed on the farm"
-            width={360}
-            height={540}
+            src="/photos/coop-roost.jpg" alt="Barred and brown hens lined up on a wooden coop perch" width={1312} height={815}
             className="h-full w-full rounded-xl object-cover"
           />
           <Image
-            src="/photos/chicks-heat-lamp.jpg"
-            alt="Chicks under a heat lamp on the farm"
-            width={360}
-            height={540}
+            src="/photos/pasture-flock.jpg" alt="The flock and a black-and-white pig roaming a grassy pasture" width={1390} height={752}
             className="h-full w-full rounded-xl object-cover"
           />
         </div>
@@ -238,12 +229,9 @@ export default async function HomePage() {
         </div>
         <div className="photo-frame rise relative self-stretch">
           <Image
-            src="/photos/hens-under-trees.jpg"
-            alt="Brown hens standing under trees on the farm"
-            width={360}
-            height={540}
+            src="/photos/pasture-flock.jpg" alt="The flock and a black-and-white pig roaming a grassy pasture" width={1390} height={752}
             priority
-            className="absolute inset-0 h-full w-full object-cover object-[center_70%]"
+            className="absolute inset-0 h-full w-full object-cover object-[42%_center]"
           />
         </div>
       </section>
@@ -279,10 +267,7 @@ export default async function HomePage() {
       <section className="mx-auto grid max-w-[1200px] items-center gap-10 px-5 py-16 md:grid-cols-2 md:px-8 md:py-28">
         <div className="photo-frame">
           <Image
-            src="/photos/hens-feeding.jpg"
-            alt="Brown and white hens gathered around feed on the farm"
-            width={360}
-            height={540}
+            src="/photos/coop-roost.jpg" alt="Barred and brown hens lined up on a wooden coop perch" width={1312} height={815}
             className="h-auto w-full"
           />
         </div>
@@ -309,10 +294,7 @@ export default async function HomePage() {
         <div className="mx-auto grid max-w-[1200px] items-center gap-10 px-5 py-16 md:grid-cols-2 md:px-8 md:py-28">
           <div className="photo-frame md:order-2">
             <Image
-              src="/photos/chicks-heat-lamp.jpg"
-              alt="Chicks under a heat lamp on the farm"
-              width={360}
-              height={540}
+              src="/photos/pig-perch.jpg" alt="Two hens perched on the back of a black-and-white pig" width={896} height={1170}
               className="h-auto w-full"
             />
           </div>

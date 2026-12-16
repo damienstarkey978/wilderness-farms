@@ -21,12 +21,9 @@ export default function OurFarmPage() {
         <p className="mt-5 max-w-3xl text-lg leading-relaxed text-ink/80">Our chickens get most of their food by foraging for greens, seeds, and insects. We round out their diet with certified organic feed. We’ve never used pesticides on our plants or crops, including the cover crops our hens eat.</p>
         <div className="photo-frame mt-8 max-md:-mx-5 max-md:rounded-none max-md:shadow-none md:mt-10">
           <Image
-            src="/photos/hens-under-trees.jpg"
-            alt="Brown hens standing under trees on the farm"
-            width={360}
-            height={540}
+            src="/photos/pasture-flock.jpg" alt="The flock and a black-and-white pig roaming a grassy pasture" width={1390} height={752}
             priority
-            className="mx-auto h-auto w-full max-w-md"
+            className="h-auto w-full"
           />
         </div>
 
@@ -49,10 +46,7 @@ export default function OurFarmPage() {
           </div>
           <div className="photo-frame">
             <Image
-              src="/photos/chicks-heat-lamp.jpg"
-              alt="Chicks under a heat lamp on the farm"
-              width={360}
-              height={540}
+              src="/photos/clover-hens.jpg" alt="White hens nestled among flowering clover" width={1263} height={832}
               className="h-auto w-full"
             />
           </div>
@@ -80,29 +74,23 @@ export default function OurFarmPage() {
         <section className="mt-16" aria-label="From the farm">
           <h2 className="font-serif text-3xl text-forest">From the farm</h2>
           <p className="mt-3 max-w-2xl text-base leading-relaxed text-ink/75">
-            Hens in the trees, chicks under a lamp, and the rest of the place.
+            Some of our hens prefer a wooden perch. Others have found a more unusual spot.
           </p>
-          <div className="mt-8 grid gap-4 sm:grid-cols-3">
+          <div className="mt-8 grid gap-4 sm:grid-cols-[1.2fr_1fr] sm:items-center">
             <Image
-              src="/photos/hens-feeding.jpg"
-              alt="Brown and white hens gathered around feed on the farm"
-              width={360}
-              height={540}
+              src="/photos/coop-roost.jpg" alt="Barred and brown hens lined up on a wooden coop perch" width={1312} height={815}
               className="h-auto w-full rounded-2xl"
             />
             <Image
-              src="/photos/pig.jpg"
-              alt="A pig resting on wood chips in a farm pen"
-              width={360}
-              height={540}
-              className="h-auto w-full rounded-2xl"
+              src="/photos/pig-perch.jpg" alt="Two hens perched on the back of a black-and-white pig" width={896} height={1170}
+              className="h-auto w-full rounded-2xl sm:col-start-2 sm:row-start-1 sm:row-span-2"
             />
             <Image
               src="/photos/farm-with-people.jpg"
               alt="Two people standing with hens and a pig in a wooded pen"
               width={540}
               height={360}
-              className="h-auto w-full rounded-2xl sm:col-span-3"
+              className="h-auto w-full rounded-2xl"
             />
           </div>
         </section>
