@@ -8,8 +8,8 @@ const items = [
     "answer": "First eggs are expected in March 2027. Joining the list does not reserve eggs or guarantee that a dozen will be available."
   },
   {
-    "question": "How much is a dozen?",
-    "answer": "$12 per dozen, delivered in Ponte Vedra Beach. The minimum is 2 dozen."
+    "question": "How much are the eggs? Is delivery free?",
+    "answer": "Eggs are $12 per dozen. Delivery is free in Ponte Vedra Beach. The minimum order is 2 dozen ($24)."
   },
   {
     "question": "Where do you deliver?",

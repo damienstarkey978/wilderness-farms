@@ -100,7 +100,7 @@ export function SignupForm({
             inputMode="numeric"
             className={fieldClass}
           />
-          <span className="font-normal text-ink/70">Minimum 2 dozen. This does not reserve eggs.</span>
+          <span className="font-normal text-ink/70">$12 per dozen with free delivery. Minimum 2 dozen. This does not reserve eggs.</span>
         </label>
         <label className="flex items-start gap-3 text-sm leading-relaxed">
           <input name="consent" type="checkbox" value="yes" required className="mt-1 size-5 accent-forest" />
@@ -174,7 +174,7 @@ export function SignupForm({
   return (
     <form action={action} className={shell}>
       <p className="text-sm text-ink/70">
-        $12 per dozen. Minimum 2 dozen. Card payment goes through Stripe. We never see the card.
+        $12 per dozen with free delivery. Minimum 2 dozen. Card payment goes through Stripe. We never see the card.
       </p>
       {canceled ? (
         <p className="rounded-xl bg-[#fff3df] px-4 py-3 text-bark" role="status">

@@ -36,7 +36,7 @@ export default function OurFarmPage() {
             <ul className="mt-5 space-y-3 text-base leading-relaxed text-ink/80">
               <li>Local delivery in Ponte Vedra Beach.</li>
               <li>Mondays and Wednesdays.</li>
-              <li>$12 per dozen. The minimum is 2 dozen.</li>
+              <li>$12 per dozen with free delivery. Minimum 2 dozen.</li>
               <li>First eggs expected {LAYING_START}.</li>
               <li>The early access list is free and does not reserve eggs.</li>
             </ul>

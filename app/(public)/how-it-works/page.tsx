@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "How It Works" };
 const steps = [
   {
     title: "Choose your eggs",
-    body: "A dozen is $12, and the minimum is 2 dozen. When ordering opens, tell us how many you want. Until then, the dozens on the list do not hold eggs.",
+    body: "Eggs are $12 per dozen with free delivery in Ponte Vedra Beach. The minimum order is 2 dozen ($24). When ordering opens, tell us how many you want. Until then, the dozens on the list do not hold eggs.",
     image: "/photos/hero-carton.jpg",
     alt: "Brown and cream eggs in an open carton",
   },
@@ -29,7 +29,7 @@ const steps = [
 const facts = [
   ["Area", "Ponte Vedra Beach"],
   ["Days", "Monday and Wednesday"],
-  ["Price", "$12 per dozen"],
+  ["Price", "$12 per dozen with free delivery"],
   ["First eggs", LAYING_START],
 ];
 

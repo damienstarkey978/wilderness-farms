@@ -38,7 +38,7 @@ const cards = [
   },
   {
     title: "Simple and Fresh",
-    body: "One price, $12 per dozen. The minimum is 2 dozen. Joining the list is free.",
+    body: "$12 per dozen with free delivery. The minimum is 2 dozen. Joining the list is free.",
   },
 ];
 
@@ -72,7 +72,7 @@ export default async function HomePage() {
     "@type": "LocalBusiness",
     name: "Wilderness Farms",
     description:
-      "Fresh, locally raised eggs for Ponte Vedra Beach. Deliveries expected March 2027. $12 per dozen, minimum 2 dozen.",
+      "Fresh, locally raised eggs for Ponte Vedra Beach. Free delivery expected March 2027. $12 per dozen, minimum 2 dozen.",
     areaServed: "Ponte Vedra Beach, FL",
     priceRange: "$12",
   };
@@ -88,7 +88,7 @@ export default async function HomePage() {
           Free-range eggs from our 3½-acre farm in Ponte Vedra Beach, where our hens forage beneath the trees and roam through organically grown cover crops.
         </p>
         <p className="mt-2 text-sm font-medium text-forest">
-          <span className="whitespace-nowrap">$12 a dozen</span>, minimum 2 dozen.
+          <span className="whitespace-nowrap">$12 a dozen</span> with <strong className="text-forest">free delivery</strong>. Minimum 2 dozen.
         </p>
         <Link
           href="/signup"
@@ -151,9 +151,9 @@ export default async function HomePage() {
         )}
         <ol className="mt-2 divide-y divide-beige">
           {[
-            ["Choose your eggs", "Eggs are $12 per dozen. The minimum order is two dozen."],
+            ["Choose your eggs", "Eggs are $12 per dozen with a 2-dozen minimum."],
             ["Pick a delivery day", ordering ? "Choose Monday or Wednesday." : "When orders open, choose Monday or Wednesday."],
-            ["Get eggs at your door", "We deliver directly to homes in Ponte Vedra Beach."],
+            ["Get eggs at your door", "We deliver to your door for free in Ponte Vedra Beach."],
           ].map(([title, detail], index) => (
             <li key={title} className="flex gap-3 py-4">
               <span aria-hidden="true" className="flex size-8 shrink-0 items-center justify-center rounded-full bg-forest font-medium text-white">{index + 1}</span>
@@ -203,7 +203,7 @@ export default async function HomePage() {
           {!ordering && <p className="mt-3 text-sm text-ink/80">No payment required. No commitment. No spam.</p>}
           <p className="mt-4 text-sm text-ink/70">
             Launching {LAYING_START} <span className="px-2 text-gold">|</span> $12 per dozen{" "}
-            <span className="px-2 text-gold">|</span> Local delivery
+            <span className="px-2 text-gold">|</span> Free delivery
           </p>
         </div>
         <div className="photo-frame rise relative self-stretch">
@@ -286,7 +286,7 @@ export default async function HomePage() {
           <h2 className="mt-3 font-serif text-4xl text-forest md:text-5xl">Simple Pricing.</h2>
           <p className="mt-5 font-serif text-3xl text-forest">Farm Fresh Eggs</p>
           <p className="mt-2 text-4xl text-forest">$12 per dozen</p>
-          <p className="mt-2 text-base text-ink/75">Minimum order is 2 dozen.</p>
+          <p className="mt-2 text-base text-ink/75">Free delivery in Ponte Vedra Beach. Minimum 2 dozen.</p>
           <p className="mt-4 max-w-md text-lg leading-relaxed text-ink/80">
             Fresh local eggs, conveniently delivered to your home.
           </p>

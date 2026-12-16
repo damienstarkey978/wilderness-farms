@@ -26,7 +26,7 @@ export function PublicFooter() {
         <div>
           <p className="font-serif text-3xl text-forest">Wilderness Farms</p>
           <p className="mt-3 max-w-md text-sm leading-relaxed text-ink/75">
-            Fresh eggs for Ponte Vedra Beach. $12 per dozen, minimum 2 dozen. Mondays and Wednesdays. First eggs expected March 2027.
+            $12 per dozen, minimum 2 dozen. Free delivery in Ponte Vedra Beach on Mondays and Wednesdays. First eggs expected March 2027.
           </p>
         </div>
         <nav className="flex flex-wrap gap-x-6 gap-y-3 text-sm" aria-label="Footer">
