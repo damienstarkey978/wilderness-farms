@@ -160,7 +160,7 @@ export function SignupForm({
           </div>
         ) : null}
         <button
-          className="inline-flex h-12 items-center justify-center rounded-full bg-forest px-6 text-base font-medium text-white disabled:opacity-70"
+          className="waitlist-pulse inline-flex h-12 items-center justify-center rounded-full bg-forest px-6 text-base font-medium text-white disabled:opacity-70"
           type="submit"
           disabled={pending}
         >

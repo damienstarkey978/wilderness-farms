@@ -198,3 +198,19 @@ body {
 .flag-outside {
   color: var(--color-bark);
 }
+
+/* Use a shadow ring so keyboard focus outlines remain visible. */
+.waitlist-pulse:not(:disabled) {
+  box-shadow: 0 0 0 3px #ffcf19;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .waitlist-pulse:not(:disabled):not(:hover):not(:focus-visible) {
+    animation: waitlist-ring 1.8s ease-in-out infinite;
+  }
+}
+
+@keyframes waitlist-ring {
+  0%, 100% { box-shadow: 0 0 0 2px rgb(255 206 0 / 28%), 0 0 0 0 transparent; }
+  50% { box-shadow: 0 0 0 4px #ffda19, 0 0 14px 4px rgb(255 204 0 / 42%); }
+}

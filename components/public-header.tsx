@@ -59,7 +59,7 @@ export function PublicHeader() {
           })}
           <Link
             href="/signup"
-            className="inline-flex h-11 items-center justify-center rounded-full bg-forest px-5 text-sm font-medium text-white no-underline hover:bg-forest-deep"
+            className="waitlist-pulse inline-flex h-11 items-center justify-center rounded-full bg-forest px-5 text-sm font-medium text-white no-underline hover:bg-forest-deep"
           >
             Join the Free Waitlist
           </Link>

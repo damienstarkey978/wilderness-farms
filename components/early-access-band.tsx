@@ -29,7 +29,7 @@ export function EarlyAccessBand() {
         </p>
         <Link
           href="/signup"
-          className="mt-8 inline-flex h-12 items-center justify-center rounded-full bg-gold px-7 text-base font-medium text-ink no-underline hover:bg-[#d4b888]"
+          className="waitlist-pulse mt-8 inline-flex h-12 items-center justify-center rounded-full bg-gold px-7 text-base font-medium text-ink no-underline hover:bg-[#d4b888]"
         >
           Join the Free Waitlist
         </Link>

@@ -101,7 +101,7 @@ export default async function HomePage() {
         </p>
         <Link
           href="/signup"
-          className="mt-4 flex min-h-12 w-full items-center justify-center rounded-full bg-forest px-4 py-3 text-base font-medium text-white no-underline active:bg-forest-deep"
+          className={`mt-4 flex min-h-12 w-full items-center justify-center rounded-full bg-forest px-4 py-3 text-base font-medium text-white no-underline active:bg-forest-deep ${ordering ? "" : "waitlist-pulse"}`}
         >
           {ordering ? "Order eggs" : "Join the Free Waitlist"}
         </Link>
@@ -164,7 +164,7 @@ export default async function HomePage() {
             </li>
           ))}
         </ol>
-        <Link href="/signup" className="mt-3 flex min-h-12 items-center justify-center rounded-full bg-forest px-4 py-3 font-medium text-white no-underline">
+        <Link href="/signup" className={`mt-3 flex min-h-12 items-center justify-center rounded-full bg-forest px-4 py-3 font-medium text-white no-underline ${ordering ? "" : "waitlist-pulse"}`}>
           {ordering ? "Order eggs" : "Join the Free Waitlist"}
         </Link>
         {!ordering && (
@@ -192,7 +192,7 @@ export default async function HomePage() {
           <div className="mt-8 flex flex-col flex-wrap gap-3 sm:flex-row sm:items-center">
             <Link
               href="/signup"
-              className="inline-flex h-12 items-center justify-center rounded-full bg-forest px-6 text-base font-medium text-white no-underline hover:bg-forest-deep"
+              className={`inline-flex h-12 items-center justify-center rounded-full bg-forest px-6 text-base font-medium text-white no-underline hover:bg-forest-deep ${ordering ? "" : "waitlist-pulse"}`}
             >
               {ordering ? "Order eggs" : "Join the Free Waitlist"}
             </Link>

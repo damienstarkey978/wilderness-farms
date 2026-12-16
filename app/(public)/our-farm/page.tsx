@@ -39,7 +39,7 @@ export default function OurFarmPage() {
             </ul>
             <Link
               href="/signup"
-              className="mt-8 inline-flex h-12 items-center justify-center rounded-full bg-forest px-6 font-medium text-white no-underline hover:bg-forest-deep"
+              className="waitlist-pulse mt-8 inline-flex h-12 items-center justify-center rounded-full bg-forest px-6 font-medium text-white no-underline hover:bg-forest-deep"
             >
               Join the Free Waitlist
             </Link>
