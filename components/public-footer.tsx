@@ -11,7 +11,7 @@ const LINKS = [
 
 export function PublicFooter() {
   return (
-    <footer className="border-t border-beige bg-cream">
+    <footer className="border-t border-beige bg-black">
       <section id="contact" aria-labelledby="contact-title" className="mx-auto flex max-w-[1200px] flex-col items-center gap-4 px-5 py-8 text-center text-forest md:flex-row md:justify-between md:px-8 md:py-10 md:text-left">
         <div>
           <h2 id="contact-title" className="font-serif text-3xl">Contact the Farm</h2>

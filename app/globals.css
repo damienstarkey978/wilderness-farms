@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-@theme inline {
+@theme {
   --color-cream: #f8f5ed;
   --color-cream-deep: #e9e0cf;
   --color-beige: #e9e0cf;
@@ -15,6 +15,9 @@
   --color-bark: #6a3b24;
   --color-ink: #252a24;
   --color-moss: #83977b;
+}
+
+@theme inline {
   --font-sans: var(--font-body), Inter, "Segoe UI", sans-serif;
   --font-serif: var(--font-display), Georgia, "Times New Roman", serif;
   --font-display: var(--font-display), Georgia, "Times New Roman", serif;
@@ -213,4 +216,29 @@ body {
 @keyframes waitlist-ring {
   0%, 100% { box-shadow: 0 0 0 2px rgb(255 206 0 / 28%), 0 0 0 0 transparent; }
   50% { box-shadow: 0 0 0 4px #ffda19, 0 0 14px 4px rgb(255 204 0 / 42%); }
+}
+
+/* Keep the public palette separate from the farm and staff desks. */
+.public-site {
+  color-scheme: dark;
+  --color-ink: #f8f5ed;
+  --color-paper: #000;
+  --color-beige: #716c61;
+  color: var(--color-ink);
+}
+
+.public-site :is(.soft-card, .step-card, .day-card, .field input, .field select, .field textarea) {
+  background: #000;
+}
+
+.public-site :is(.text-forest, .btn.quiet) {
+  color: #b4d4b5;
+}
+
+.public-site :is(.text-forest-deep, .hover\:text-forest:hover, .hover\:text-forest-deep:hover) {
+  color: #def1dc;
+}
+
+.public-site :is(.bg-gold, .bg-yolk, .bg-sunrise) {
+  --color-ink: #252a24;
 }

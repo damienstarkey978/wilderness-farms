@@ -45,7 +45,7 @@ export function MobileTabs() {
 
   return (
     <nav
-      className="fixed inset-x-0 bottom-0 z-50 border-t border-beige bg-white/95 backdrop-blur md:hidden"
+      className="fixed inset-x-0 bottom-0 z-50 border-t border-beige bg-black/95 backdrop-blur md:hidden"
       style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
       aria-label="App"
     >

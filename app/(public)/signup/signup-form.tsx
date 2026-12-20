@@ -8,9 +8,9 @@ import type { CapacityDay } from "@/lib/db";
 import type { SignupFormState } from "@/lib/form-state";
 
 const fieldClass =
-  "h-12 w-full rounded-xl border border-beige bg-cream px-3 text-base font-normal text-ink outline-none focus-visible:border-forest md:bg-white";
+  "h-12 w-full rounded-xl border border-beige bg-black px-3 text-base font-normal text-ink outline-none focus-visible:border-forest md:bg-black";
 
-const shell = "grid gap-5 md:rounded-[18px] md:bg-white md:p-10 md:shadow-[0_10px_30px_rgb(37_42_36_/_6%)]";
+const shell = "grid gap-5 md:rounded-[18px] md:bg-black md:p-10 md:shadow-[0_10px_30px_rgb(37_42_36_/_6%)]";
 
 function availability(day: CapacityDay): string {
   if (day.remaining <= 0) return `Fully Booked for ${day.label}`;
@@ -126,7 +126,7 @@ export function SignupForm({
           {more ? "Hide optional details" : "Add delivery details (optional)"}
         </button>
         {more ? (
-          <div id="optional-details" className="grid gap-5 rounded-2xl bg-cream p-5">
+          <div id="optional-details" className="grid gap-5 rounded-2xl bg-black p-5">
             <p className="text-sm text-ink/70">
               Address, preferred day, and weekly or one-time are optional. They do not reserve eggs.
             </p>
@@ -182,7 +182,7 @@ export function SignupForm({
         </p>
       ) : null}
       {!paymentsReady ? (
-        <p className="rounded-xl border border-gold bg-[#fff8ee] px-4 py-3" role="status">
+        <p className="rounded-xl border border-gold bg-[#fff8ee] text-bark px-4 py-3" role="status">
           Payments are not configured. You can see the price and the days. Nothing will be charged, and no dozen will
           be reserved.
         </p>

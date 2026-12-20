@@ -40,7 +40,7 @@ export default async function SignupPage(props: {
         </p>
       </div>
       <div className="px-3 pt-3 md:p-0">
-        <div className="rounded-[28px] bg-white px-5 pt-3 pb-6 shadow-[0_16px_40px_rgb(37_42_36_/_8%)] md:rounded-none md:bg-transparent md:p-0 md:shadow-none">
+        <div className="rounded-[28px] bg-black px-5 pt-3 pb-6 shadow-[0_16px_40px_rgb(37_42_36_/_8%)] md:rounded-none md:bg-transparent md:p-0 md:shadow-none">
           <div className="mx-auto mb-4 h-1.5 w-10 rounded-full bg-beige md:hidden" aria-hidden="true" />
           <h1 className="font-serif text-[2rem] leading-tight text-forest md:hidden">
             {greenlit ? "Order eggs" : "Be First in Line for Fresh Eggs."}

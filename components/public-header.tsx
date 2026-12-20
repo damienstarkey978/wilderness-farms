@@ -28,7 +28,7 @@ export function PublicHeader() {
   return (
     <header
       className={`sticky top-0 z-40 hidden border-b transition-colors md:block ${
-        scrolled ? "border-beige/80 bg-white/95 shadow-[0_8px_24px_rgb(37_42_36_/_6%)] backdrop-blur" : "border-transparent bg-cream"
+        scrolled ? "border-beige/80 bg-black/95 shadow-[0_8px_24px_rgb(37_42_36_/_6%)] backdrop-blur" : "border-transparent bg-black"
       }`}
     >
       <div className="mx-auto flex max-w-[1200px] flex-col items-center gap-3 px-6 py-4">

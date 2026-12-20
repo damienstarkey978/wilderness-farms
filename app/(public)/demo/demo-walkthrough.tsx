@@ -141,7 +141,7 @@ export function DemoWalkthrough() {
           <input
             value={name}
             onChange={(event) => setName(event.target.value)}
-            className="h-12 rounded-xl border border-forest/15 bg-white px-3 text-base font-normal"
+            className="h-12 rounded-xl border border-forest/15 bg-black px-3 text-base font-normal"
           />
         </label>
         <button type="button" onClick={addSignup} className="h-12 rounded-2xl bg-sunrise text-sm font-semibold text-ink">

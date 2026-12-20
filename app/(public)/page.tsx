@@ -244,7 +244,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="bg-white">
+      <section className="bg-black">
         <div className="mx-auto grid max-w-[1200px] items-center gap-10 px-5 py-16 md:grid-cols-2 md:px-8 md:py-28">
           <div className="photo-frame md:order-2">
             <Image
