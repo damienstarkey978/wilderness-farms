@@ -92,6 +92,12 @@ export default async function StaffPage() {
       <section className="rounded-[28px] bg-white px-5 py-5 shadow-[0_10px_30px_rgb(37_42_36_/_6%)]">
         <p className="text-xs font-medium tracking-[0.18em] text-sage uppercase">Waitlist</p>
         <h2 className="mt-1 font-serif text-3xl text-forest">{waitlist.length}</h2>
+        <form action="/staff" method="get" className="my-3">
+          <button type="submit" className="rounded-full border border-forest px-4 py-2 text-forest">Refresh waitlist</button>
+        </form>
+        {!farm.hasSharedStorage() && (
+          <p role="alert">Shared storage is unavailable. This list may be incomplete. Please refresh before using it.</p>
+        )}
         <Announcements />
         {waitlist.length === 0 ? (
           <p className="mt-3 text-ink/80">Nobody is on the list yet.</p>
