@@ -10,7 +10,7 @@ import { floridaDate } from "@/lib/dates";
 import { readStaffCookie } from "@/lib/auth";
 import { getFarm, type LedgerEntry, type Signup } from "@/lib/db";
 import { ledgerTotals } from "@/lib/ledger";
-import { CartonForms, MoneyInForm, MoneyOutForm, PayForm } from "./staff-forms";
+import { WaitlistRefresh, CartonForms, MoneyInForm, MoneyOutForm, PayForm } from "./staff-forms";
 
 export const metadata: Metadata = { title: "Staff desk", robots: { index: false, follow: false } };
 
@@ -34,16 +34,35 @@ const CATEGORY_LABEL: Record<LedgerEntry["category"], string> = {
   pay: "Pay",
 };
 
+function readStaffData() {
+  try {
+    const farm = getFarm();
+    if (!farm.hasSharedStorage()) return null;
+    return {
+      visitors: farm.visitorStats(), waitlist: farm.listWaitlist(),
+      entries: farm.listLedger(), cartons: farm.getCartons(),
+    };
+  } catch {
+    console.error("Staff database read failed");
+    return null;
+  }
+}
+
 export default async function StaffPage() {
   await connection();
   const jar = await cookies();
   const staffId = readStaffCookie(jar.get(STAFF_COOKIE)?.value);
   if (!staffId) redirect("/staff/login");
 
-  const farm = getFarm();
-  const visitors = farm.visitorStats();
-  const waitlist = farm.listWaitlist();
-  const entries = farm.listLedger();
+  const data = readStaffData();
+  if (!data) return (
+    <section className="mx-auto max-w-xl px-5 py-12">
+      <h1 className="font-serif text-3xl">Staff desk temporarily unavailable</h1>
+      <p role="alert" className="my-4">We couldn't load the saved records. Please try again before making changes.</p>
+      <WaitlistRefresh />
+    </section>
+  );
+  const { visitors, waitlist, entries, cartons } = data;
   const totals = ledgerTotals(entries);
   const today = floridaDate();
 
@@ -92,6 +111,7 @@ export default async function StaffPage() {
       <section className="rounded-[28px] bg-white px-5 py-5 shadow-[0_10px_30px_rgb(37_42_36_/_6%)]">
         <p className="text-xs font-medium tracking-[0.18em] text-sage uppercase">Waitlist</p>
         <h2 className="mt-1 font-serif text-3xl text-forest">{waitlist.length}</h2>
+        <WaitlistRefresh />
         <Announcements />
         {waitlist.length === 0 ? (
           <p className="mt-3 text-ink/80">Nobody is on the list yet.</p>
@@ -116,7 +136,7 @@ export default async function StaffPage() {
       <section className="rounded-[18px] bg-white shadow-[0_10px_30px_rgb(37_42_36_/_6%)] px-5 py-5">
         <h2 className="font-serif text-3xl text-forest">Cartons on hand</h2>
         <div className="mt-4">
-          <CartonForms count={farm.getCartons()} />
+          <CartonForms count={cartons} />
         </div>
       </section>
 

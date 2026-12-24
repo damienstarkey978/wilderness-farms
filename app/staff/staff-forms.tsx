@@ -1,6 +1,7 @@
 "use client";
 
-import { useActionState } from "react";
+import { useRouter } from "next/navigation";
+import { useActionState, useEffect } from "react";
 import { addLedgerEntry, addWeeklyPay, adjustCartonCount, setCartonCount } from "@/app/actions";
 import type { StaffFormState } from "@/lib/form-state";
 
@@ -136,4 +137,20 @@ export function CartonForms({ count }: { count: number }) {
       </form>
     </div>
   );
+}
+
+export function WaitlistRefresh() {
+  const router = useRouter();
+  useEffect(() => {
+    function refresh() {
+      if (document.visibilityState === "visible" && !document.querySelector("form:focus-within")) router.refresh();
+    }
+    const timer = window.setInterval(refresh, 60000);
+    document.addEventListener("visibilitychange", refresh);
+    return () => {
+      window.clearInterval(timer);
+      document.removeEventListener("visibilitychange", refresh);
+    };
+  }, [router]);
+  return <button type="button" onClick={() => router.refresh()} className="my-3 rounded-full border border-forest px-4 py-2 text-forest">Refresh waitlist</button>;
 }
