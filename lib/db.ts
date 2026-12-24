@@ -678,6 +678,10 @@ export class FarmStore {
   }
 
   mailDurable() {
+    return this.hasSharedStorage();
+  }
+
+  hasSharedStorage() {
     return process.env.NODE_ENV !== "production" || (singleton === this && singletonPath === "netlify-db");
   }
 
@@ -700,6 +704,13 @@ export class FarmStore {
 
   mailRelease(key: string) {
     this.db.prepare("DELETE FROM settings WHERE key = ? AND value = 'pending'").run("mail:" + key);
+  }
+
+  staffCanSeeSignup(id: string): boolean {
+    const filter = realWaitlistWhere();
+    return Boolean(this.db
+      .prepare(`SELECT id FROM signups WHERE id = ? AND ${filter.sql} LIMIT 1`)
+      .get(id, ...filter.args));
   }
 
   listWaitlist(): Signup[] {
