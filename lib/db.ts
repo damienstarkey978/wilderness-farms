@@ -702,6 +702,21 @@ export class FarmStore {
     this.db.prepare("DELETE FROM settings WHERE key = ? AND value = 'pending'").run("mail:" + key);
   }
 
+  hiddenStaffIds() {
+    return new Set(this.db.prepare("SELECT value FROM settings WHERE key LIKE 'staff:hidden:%'")
+      .all().map(row => String(row.value)));
+  }
+
+  setStaffHidden(id: string, hide: boolean) {
+    if (!this.mailDurable()) throw new Error("Shared database unavailable");
+    const key = "staff:hidden:" + id;
+    if (hide) {
+      this.db.prepare("INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO NOTHING").run(key, id);
+    } else {
+      this.db.prepare("DELETE FROM settings WHERE key = ? AND value = ?").run(key, id);
+    }
+  }
+
   listWaitlist(): Signup[] {
     const filter = realWaitlistWhere();
     return this.db
