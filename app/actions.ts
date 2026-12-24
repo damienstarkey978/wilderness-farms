@@ -56,24 +56,42 @@ export async function submitSignup(
   _prev: SignupFormState | null,
   formData: FormData,
 ): Promise<SignupFormState> {
-  const farm = getFarm();
-  if (!farm.getGreenlit()) {
-    const parsed = parseEarlyAccess(formData);
-    if (!parsed.ok) return { ok: false, code: parsed.code, error: parsed.error };
-    if ("spam" in parsed) {
-      return { ok: true, kind: "waitlist", name: "" };
+  const unavailable = {
+    ok: false,
+    error: "We couldn't confirm your signup. Please try again or contact the farm at wildernessfarmspv@gmail.com.",
+  };
+  let farm: ReturnType<typeof getFarm>;
+  try {
+    farm = getFarm();
+    if (!farm.hasSharedStorage()) {
+      console.error("Signup refused: shared storage unavailable");
+      return unavailable;
     }
-    const saved = placeEarlyAccess(farm, parsed.value);
-    if (!saved.ok) return { ok: false, code: saved.code, error: saved.error };
-    refreshFarm();
-    return {
-      ok: true,
-      kind: "waitlist",
-      name: saved.signup.name,
-      duplicate: saved.duplicate,
-      flag: saved.signup.addressFlag,
-      flagNote: saved.signup.addressNote,
-    };
+    if (!farm.getGreenlit()) {
+      const parsed = parseEarlyAccess(formData);
+      if (!parsed.ok) return { ok: false, code: parsed.code, error: parsed.error };
+      if ("spam" in parsed) {
+        return { ok: false, error: "We couldn't verify the form. Please try again with autofill turned off." };
+      }
+      const saved = placeEarlyAccess(farm, parsed.value);
+      if (!saved.ok) return { ok: false, code: saved.code, error: saved.error };
+      if (!farm.staffCanSeeSignup(saved.signup.id)) {
+        console.error("Signup failed staff visibility check");
+        return unavailable;
+      }
+      refreshFarm();
+      return {
+        ok: true,
+        kind: "waitlist",
+        name: saved.signup.name,
+        duplicate: saved.duplicate,
+        flag: saved.signup.addressFlag,
+        flagNote: saved.signup.addressNote,
+      };
+    }
+  } catch {
+    console.error("Failed to confirm signup with shared storage");
+    return unavailable;
   }
 
   const parsed = parseForm(formData);
